@@ -256,10 +256,9 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 32px;
     }
-
-   .img-box {
+.img-box {
   background-color: #EFECE6;
-  height: 320px;
+  aspect-ratio: 2 / 4; /* pwede ring 3 / 5 o 4 / 5 kung masyadong mahaba sa screen */
   overflow: hidden;
   border: 1px solid #E5DFD5;
   margin-bottom: 14px;
@@ -271,7 +270,6 @@
   object-fit: cover;
   display: block;
 }
-    }
 
     .card h3 {
       font-family: 'Cormorant Garamond', serif;
@@ -458,8 +456,10 @@
         <a href="#" class="link-btn">Order / Details →</a>
       </div>
       <div class="card">
-        <div class="img-box">Artwork 03</div>
-        <h3>Solitude in Bloom</h3>
+        <div class="img-box">
+            <img src="BohoCat.png" alt="The Boho Cat">
+        </div>
+        <h3>The Boho Cat</h3>
         <p>Printable Wall Art — ₱300</p>
         <a href="#" class="link-btn">Order / Details →</a>
       </div>
