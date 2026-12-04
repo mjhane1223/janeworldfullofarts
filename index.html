@@ -255,15 +255,20 @@
       gap: 32px;
     }
 
-    .img-box {
-      background-color: #EFECE6;
-      height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8C857B;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
+   .img-box {
+  background-color: #EFECE6;
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid #E5DFD5;
+  margin-bottom: 14px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
     }
 
     .card h3 {
