@@ -3,46 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lifestyle | MJ Davis</title>
+  <title>Stranded in the Galaxy | MJ Davis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <title>Stranded in the Galaxy — MJ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    body {
-      background-color: #F8F6F1;
-      color: #2E2B27;
-      font-family: 'Cormorant Garamond', serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 60px 24px;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .navbar {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 8%;
+      border-bottom: 1px solid #EAE5DC;
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: #1C1B1A;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1C1B1A;
+      margin-left: 24px;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
     }
 
     .poem-container {
-      max-width: 620px;
+      max-width: 680px;
       width: 100%;
+      margin: 0 auto;
+      padding: 60px 24px 90px;
     }
 
-    .back-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      color: #6E685F;
+    .link-btn {
       text-decoration: none;
-      letter-spacing: 0.05em;
+      color: #1C1B1A;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #1C1B1A;
+      padding-bottom: 2px;
       display: inline-block;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
-    .back-link:hover {
-      color: #2E2B27;
+    .poem-header {
+      text-align: center;
+      margin-bottom: 40px;
     }
 
-    h1 {
-      font-size: 2.4rem;
-      font-weight: 400;
+    .poem-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
       margin-bottom: 8px;
       line-height: 1.2;
     }
@@ -51,128 +93,179 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.8rem;
       color: #8A8277;
-      margin-bottom: 40px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    .poem-text p {
-      font-size: 1.25rem;
-      line-height: 1.85;
-      margin-bottom: 24px;
+    .poem-centered {
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
     }
 
-       .poem-centered {
-  max-width: 680px;
-  margin: 0 auto;
-  text-align: center;
-}
+    .poem-centered p {
+      font-size: 1.25rem;
+      line-height: 1.85;
+      margin-bottom: 26px;
+      color: #2E2B27;
+    }
 
-.poem-centered p {
-  line-height: 1.8;
-  margin-bottom: 24px;
-}
+    .footer {
+      text-align: center;
+      padding: 70px 8% 40px;
+      border-top: 1px solid #EAE5DC;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #6B655D;
+      margin: 12px 0 24px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: #1C1B1A;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    .socials a:hover {
+      opacity: 0.5;
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: #8C857B;
+    }
   </style>
 </head>
 <body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MJ DAVIS</a>
+    <nav>
+      <a href="AboutMe.html">About</a>
+      <a href="index.html#lifestyle">Lifestyle</a>
+      <a href="index.html#poetry">Poetry</a>
+      <a href="index.html#artworks">Artworks</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
   <article class="poem-container">
-    <a href="index.html#poetry" class="back-link">← Back to Poetry</a>
+    <a href="index.html#poetry" class="link-btn">← Back to Poetry</a>
 
-    <h1>Stranded in the Galaxy</h1>
-    <div class="poem-date">2026</div>
-
-    <div class="poem-text">
-    <div class="poem-centered">
-  <p>
-    I wish I could rewind the day I met you,<br>
-    so I could avoid seeing you.<br>
-    I wish I had never heard your name, so I wouldn’t have gotten addicted to it.
-  </p>
-
-  <p>
-    We were two souls destiny allowed to meet crossing paths under the same sky.<br>
-    But only one of us lost the way, and chose to stay behind while the other walked away.
-  </p>
-
-  <p>
-    If we could choose a million stars only to put them in a jar, maybe every light would lead me to happiness.<br>
-    You know why the sun is 151.9 million kilometers away from Earth?<br>
-    It’s because just like you it was made to be a beautiful view,<br>
-    never a world I was allowed to touch,<br>
-    and getting any closer will only burn me alive.
-  </p>
-
-  <p>
-    I want to question the universe, why she always brings us this way.<br>
-    Why it has to feel this way…<br>
-    My momentum is crashing slowly, but I want to continue this piece of writing.
-  </p>
-
-  <p>
-    A sign, a symbol, a hope, a connection.<br>
-    What else am I going to add?<br>
-    My tears are starting to dry.<br>
-    I’m numb.<br>
-    But it always comes back, in pain and memoirs.<br>
-    Is this right?<br>
-    What is it?
-  </p>
-
-  <p>
-    I sometimes want to walk to the ocean,<br>
-    letting the waves carry me somewhere distant, somewhere unfound.<br>
-    I feel like I was thrown away to illuminate the vast waters,<br>
-    to see the hidden bond between the ocean and the earth.
-  </p>
-
-  <p>
-    I feel like I will discover what the galaxy keeps hidden,<br>
-    the secrets buried beneath billions of stars, trillions of nebulae,<br>
-    and an endless, quiet void.
-  </p>
-
-  <p>
-    Who would thought, I’m writing this right now.<br>
-    Music, pain always pull me into the deep of emotions.<br>
-    I think this is what pure poetry is meant to be to burst out your true feelings
-  </p>
-
-  <p>
-    Realizing I am slowly losing every sweet word,<br>
-    I used to have for you<br>
-    Maybe this is a sign to stop I know..<br>
-    I’m not really built for long love letters,<br>
-    this is just a poem for a ghost that I finally need to lay to rest.
-  </p>
-
-  <p>
-    Look at the sky tonight the clouds are slowly covering the whole blue space.<br>
-    Is she crying?<br>
-    Is she having a deep sympathy for me?<br>
-    I can’t see any stars and my favorite star is hiding from the view.<br>
-    Is she scared of the dark or did she vanish along with all the promises you made?
-  </p>
-
-  <p>
-    I feel like I was suddenly pulled into the center of the galaxy,<br>
-    floating in the empty space just to see how massive the universe truly is.
-  </p>
-
-  <p>
-    I was brought up there to realize that the world does not revolve around you alone.<br>
-    Yet here I am staring at the infinite stars realizing,<br>
-    how the universe still loves to play tricks on us.<br>
-    Leaving me stranded in the dark,<br>
-    while you remain a beautiful untouchable light.
-  </p>
-
-  <p><strong>MJ Davis</strong></p>
-</div>
+    <div class="poem-header">
+      <h1>Stranded in the Galaxy</h1>
+      <div class="poem-date">2026</div>
     </div>
 
+    <div class="poem-centered">
+      <p>
+        I wish I could rewind the day I met you,<br>
+        so I could avoid seeing you.<br>
+        I wish I had never heard your name, so I wouldn’t have gotten addicted to it.
+      </p>
+
+      <p>
+        We were two souls destiny allowed to meet crossing paths under the same sky.<br>
+        But only one of us lost the way, and chose to stay behind while the other walked away.
+      </p>
+
+      <p>
+        If we could choose a million stars only to put them in a jar, maybe every light would lead me to happiness.<br>
+        You know why the sun is 151.9 million kilometers away from Earth?<br>
+        It’s because just like you it was made to be a beautiful view,<br>
+        never a world I was allowed to touch,<br>
+        and getting any closer will only burn me alive.
+      </p>
+
+      <p>
+        I want to question the universe, why she always brings us this way.<br>
+        Why it has to feel this way…<br>
+        My momentum is crashing slowly, but I want to continue this piece of writing.
+      </p>
+
+      <p>
+        A sign, a symbol, a hope, a connection.<br>
+        What else am I going to add?<br>
+        My tears are starting to dry.<br>
+        I’m numb.<br>
+        But it always comes back, in pain and memoirs.<br>
+        Is this right?<br>
+        What is it?
+      </p>
+
+      <p>
+        I sometimes want to walk to the ocean,<br>
+        letting the waves carry me somewhere distant, somewhere unfound.<br>
+        I feel like I was thrown away to illuminate the vast waters,<br>
+        to see the hidden bond between the ocean and the earth.
+      </p>
+
+      <p>
+        I feel like I will discover what the galaxy keeps hidden,<br>
+        the secrets buried beneath billions of stars, trillions of nebulae,<br>
+        and an endless, quiet void.
+      </p>
+
+      <p>
+        Who would thought, I’m writing this right now.<br>
+        Music, pain always pull me into the deep of emotions.<br>
+        I think this is what pure poetry is meant to be to burst out your true feelings
+      </p>
+
+      <p>
+        Realizing I am slowly losing every sweet word,<br>
+        I used to have for you<br>
+        Maybe this is a sign to stop I know..<br>
+        I’m not really built for long love letters,<br>
+        this is just a poem for a ghost that I finally need to lay to rest.
+      </p>
+
+      <p>
+        Look at the sky tonight the clouds are slowly covering the whole blue space.<br>
+        Is she crying?<br>
+        Is she having a deep sympathy for me?<br>
+        I can’t see any stars and my favorite star is hiding from the view.<br>
+        Is she scared of the dark or did she vanish along with all the promises you made?
+      </p>
+
+      <p>
+        I feel like I was suddenly pulled into the center of the galaxy,<br>
+        floating in the empty space just to see how massive the universe truly is.
+      </p>
+
+      <p>
+        I was brought up there to realize that the world does not revolve around you alone.<br>
+        Yet here I am staring at the infinite stars realizing,<br>
+        how the universe still loves to play tricks on us.<br>
+        Leaving me stranded in the dark,<br>
+        while you remain a beautiful untouchable light.
+      </p>
+
+      <p><strong>MJ Davis</strong></p>
+    </div>
   </article>
 
+  <footer id="connect" class="footer">
+    <a href="index.html" class="logo">MJ DAVIS</a>
+    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank">Threads</a>
+      <a href="#" target="_blank">Etsy Shop</a>
+    </div>
+    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
+  </footer>
 
-  
 </body>
 </html>
