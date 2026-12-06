@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifestyle | MJ Davis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 8%;
+      border-bottom: 1px solid #EAE5DC;
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: #1C1B1A;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1C1B1A;
+      margin-left: 24px;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    .section {
+      padding: 80px 8%;
+      border-top: 1px solid #EAE5DC;
+    }
+
+    .alt-bg {
+      background-color: #F3EFE8;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: #7A746B;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 44px;
+      align-items: start;
+    }
+
+    .about-photo {
+      background-color: #EFECE6;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid #E5DFD5;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-story p {
+      font-size: 0.96rem;
+      color: #3A3632;
+      margin-bottom: 18px;
+    }
+
+    .about-lists {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #E5DFD5;
+    }
+
+    .about-lists h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .about-lists ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #5C5750;
+    }
+
+    .about-lists li {
+      margin-bottom: 6px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      color: #1C1B1A;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #1C1B1A;
+      padding-bottom: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 70px 8% 40px;
+      border-top: 1px solid #EAE5DC;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #6B655D;
+      margin: 12px 0 24px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: #1C1B1A;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    .socials a:hover {
+      opacity: 0.5;
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: #8C857B;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MJ DAVIS</a>
+    <nav>
+      <a href="AboutMe.html">About</a>
+      <a href="index.html#lifestyle">Lifestyle</a>
+      <a href="index.html#poetry">Poetry</a>
+      <a href="index.html#artworks">Artworks</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <section id="lifestyle" class="section">
+    <div class="section-header">
+      <h2>Lifestyle Journal</h2>
+      <span>Notes on everyday life & hobbies</span>
+    </div>
+    <div class="journal-list">
+      <article class="journal-item">
+        <span class="date">DEC 2026</span>
+        <h3>Midnight creative routines and slow mornings</h3>
+        <p>Reflections on building personal projects when the world is asleep...</p>
+        <a href="#" class="link-btn">Read Entry →</a>
+      </article>
+      <article class="journal-item">
+        <span class="date">NOV 2026</span>
+        <h3>Finding inspiration in analog textures and old cinema</h3>
+        <p>How quiet films and freehand sketching shape my visual style...</p>
+        <a href="#" class="link-btn">Read Entry →</a>
+      </article>
+    </div>
+  </section>
+
+
+  <footer id="connect" class="footer">
+    <a href="index.html" class="logo">MJ DAVIS</a>
+    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank">Threads</a>
+      <a href="#" target="_blank">Etsy Shop</a>
+    </div>
+    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
