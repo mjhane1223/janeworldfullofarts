@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MJ Davis | Lifestyle, Poetry & Art</title>
+  <style>
+    @import url (<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300..900&family=Lavishly+Yours&display=swap" rel="stylesheet">);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 8%;
+      border-bottom: 1px solid #EAE5DC;
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1C1B1A;
+      margin-left: 24px;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 110px 12%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: #7A746B;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.3rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn, .btn-outline {
+      display: inline-block;
+      padding: 12px 26px;
+      border: 1px solid #1C1B1A;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .btn {
+      background-color: #1C1B1A;
+      color: #FAF8F5;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: #1C1B1A;
+    }
+
+    .btn-outline {
+      color: #1C1B1A;
+    }
+
+    .btn-outline:hover {
+      background-color: #1C1B1A;
+      color: #FAF8F5;
+    }
+
+    .section {
+      padding: 80px 8%;
+      border-top: 1px solid #EAE5DC;
+    }
+
+    .alt-bg {
+      background-color: #F3EFE8;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: #7A746B;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 44px;
+      align-items: start;
+    }
+
+    .about-photo {
+      background-color: #EFECE6;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid #E5DFD5;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-story p {
+      font-size: 0.96rem;
+      color: #3A3632;
+      margin-bottom: 18px;
+    }
+
+    .about-lists {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #E5DFD5;
+    }
+
+    .about-lists h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .about-lists ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #5C5750;
+    }
+
+    .about-lists li {
+      margin-bottom: 6px;
+    }
+
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .journal-item {
+      padding-bottom: 24px;
+      border-bottom: 1px solid #E5DFD5;
+    }
+
+    .date {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: #8C857B;
+    }
+
+    .journal-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      margin: 6px 0;
+    }
+
+    .journal-item p {
+      font-size: 0.92rem;
+      color: #5C5750;
+      margin-bottom: 12px;
+    }
+
+    .poetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .poem-card {
+      background-color: #FAF8F5;
+      padding: 32px;
+      border: 1px solid #E5DFD5;
+    }
+
+    .poem-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .poem-excerpt {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #4A4640;
+      margin-bottom: 18px;
+    }
+ 
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+.img-box {
+  background-color: #EFECE6;
+  height: 380px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E5DFD5;
+  margin-bottom: 14px;
+}
+
+.img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #6B655D;
+      margin: 4px 0 10px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      color: #1C1B1A;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #1C1B1A;
+      padding-bottom: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 70px 8% 40px;
+      border-top: 1px solid #EAE5DC;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #6B655D;
+      margin: 12px 0 24px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: #1C1B1A;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    .socials a:hover {
+      opacity: 0.5;
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: #8C857B;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">MJ DAVIS</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#poetry">Poetry</a>
+      <a href="#artworks">Artworks</a>
+      <a href="#shop">Shop</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="subtitle">LIFESTYLE • POETRY • VISUAL ART</p>
+    <h1>Slow living, quiet verses, and visual storytelling.</h1>
+    <div class="hero-actions">
+      <a href="#artworks" class="btn">View Artworks</a>
+      <a href="#poetry" class="btn-outline">Read Poetry</a>
+    </div>
+  </section>
+
+  <section id="about" class="section alt-bg">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <span>Nice to meet you here</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo">
+       <img src="meintheyellow.jpeg" alt="MJ portrait">
+      </div>
+      <div class="about-story">
+        <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
+        <p>By background I'm in IT, and on the side I love sketching, making illustrations, writing poetry, and building small creative projects whenever inspiration hits.</p>
+        <p>When I'm not at my screen, you'll probably find me enjoying reading books, hunting for cozy aesthetics, or working on personal art pieces.</p>
+
+        <div class="about-lists">
+          <div>
+            <h3>What I Do</h3>
+            <ul>
+              <li>Digital Illustrations</li>
+              <li>Art Prints & Posters</li>
+              <li>Poetry & Songs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Lately Into</h3>
+            <ul>
+              <li>Minimalist Layouts</li>
+              <li>Sketching & Mixed Media</li>
+              <li>Quiet Storytelling</li>
+              <li>Coffee & Slow Days</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <footer id="connect" class="footer">
+    <div class="logo">MJ DAVIS</div>
+    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank">Threads</a>
+      <a href="#" target="_blank">Etsy Shop</a>
+    </div>
+    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
