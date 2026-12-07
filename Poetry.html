@@ -29,7 +29,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
       padding: 26px 8%;
       border-bottom: 1px solid #EAE5DC;
       position: sticky;
@@ -39,14 +38,7 @@
       z-index: 10;
     }
 
-    .logo,
-    .logo:link,
-    .logo:visited,
-    .logo:hover,
-    .logo:active {
-      display: inline-block;
-      width: 82px;
-      line-height: 1.05;
+    .logo {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
       font-weight: 600;
@@ -117,7 +109,7 @@
       font-size: 0.68rem;
       letter-spacing: 2px;
       color: #6B655D;
-      background-color: rgba(28, 27, 26, 0.05);
+      background-color: #EFECE6;
       padding: 4px 10px;
       border-radius: 2px;
       margin-bottom: 14px;
@@ -139,17 +131,20 @@
     }
 
     .link-btn {
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 14px;
       text-decoration: none;
       color: #1C1B1A;
       font-size: 0.85rem;
       border-bottom: 1px solid #1C1B1A;
       padding-bottom: 2px;
-      display: inline-block;
     }
 
     .poem-card .link-btn {
       align-self: flex-start;
       margin-top: auto;
+      margin-bottom: 0;
     }
 
     .footer {
@@ -185,13 +180,6 @@
     .copyright {
       font-size: 0.78rem;
       color: #8C857B;
-    }
-
-    @media (max-width: 600px) {
-      nav a {
-        margin-left: 12px;
-        font-size: 0.78rem;
-      }
     }
   </style>
 </head>
