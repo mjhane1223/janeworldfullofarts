@@ -29,6 +29,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       padding: 26px 8%;
       border-bottom: 1px solid #EAE5DC;
       position: sticky;
@@ -178,6 +179,18 @@
     .copyright {
       font-size: 0.78rem;
       color: #8C857B;
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 1.15rem;
+        letter-spacing: 1.5px;
+      }
+
+      nav a {
+        margin-left: 12px;
+        font-size: 0.78rem;
+      }
     }
   </style>
 </head>
