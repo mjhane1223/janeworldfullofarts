@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lifestyle | MJ Davis</title>
+  <title>Poetry | MJ Davis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -45,6 +45,7 @@
       letter-spacing: 2px;
       text-decoration: none;
       color: #1C1B1A;
+      white-space: nowrap;
     }
 
     nav a {
@@ -88,56 +89,46 @@
       color: #7A746B;
     }
 
-    .about-grid {
+    .poetry-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 44px;
-      align-items: start;
+      gap: 32px;
     }
 
-    .about-photo {
-      background-color: #EFECE6;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
+    .poem-card {
+      background-color: #FAF8F5;
+      padding: 32px;
       border: 1px solid #E5DFD5;
+      display: flex;
+      flex-direction: column;
     }
 
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .poem-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: #6B655D;
+      background-color: rgba(28, 27, 26, 0.05);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
     }
 
-    .about-story p {
-      font-size: 0.96rem;
-      color: #3A3632;
-      margin-bottom: 18px;
-    }
-
-    .about-lists {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid #E5DFD5;
-    }
-
-    .about-lists h3 {
+    .poem-card h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      margin-bottom: 10px;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
     }
 
-    .about-lists ul {
-      list-style: none;
-      font-size: 0.88rem;
-      color: #5C5750;
-    }
-
-    .about-lists li {
-      margin-bottom: 6px;
+    .poem-excerpt {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #4A4640;
+      margin-bottom: 24px;
     }
 
     .link-btn {
@@ -146,6 +137,12 @@
       font-size: 0.85rem;
       border-bottom: 1px solid #1C1B1A;
       padding-bottom: 2px;
+      display: inline-block;
+    }
+
+    .poem-card .link-btn {
+      align-self: flex-start;
+      margin-top: auto;
     }
 
     .footer {
@@ -189,7 +186,7 @@
   <header class="navbar">
     <a href="index.html" class="logo">MJ DAVIS</a>
     <nav>
-         <a href="AboutMe.html">About</a>
+      <a href="AboutMe.html">About</a>
       <a href="Lifestyle.html">Lifestyle</a>
       <a href="Poetry.html">Poetry</a>
       <a href="Artwork.html">Artworks</a>
@@ -198,19 +195,19 @@
     </nav>
   </header>
 
-
-  <section id="about" class="section alt-bg">
+  <section id="poetry" class="section alt-bg">
     <div style="margin-bottom: 28px;">
       <a href="index.html" class="link-btn">← Back to Home</a>
     </div>
 
- <section id="poetry" class="section alt-bg">
     <div class="section-header">
       <h2>Selected Poetry</h2>
       <span>Original verses & prose</span>
     </div>
+
     <div class="poetry-grid">
       <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
         <h3>Stranded in the Galaxy</h3>
         <p class="poem-excerpt">
           "I wish I could rewind the day I met you,<br>
@@ -218,7 +215,9 @@
         </p>
         <a href="StrandedintheGalaxy.html" class="link-btn">Read Full Poem →</a>
       </div>
+
       <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
         <h3>My Inamorato</h3>
         <p class="poem-excerpt">
           "I never planned to carry you this long,<br>
@@ -226,9 +225,10 @@
         </p>
         <a href="MyInamorato.html" class="link-btn">Read Full Poem →</a>
       </div>
-      <div>
-         <div class="poem-card">
-          <h3>Inamorato</h3>
+
+      <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
+        <h3>Inamorato</h3>
         <p class="poem-excerpt">
           "It was afternoon, he is in a blue suit.<br>
           When two birds bumped to each other...."
@@ -236,7 +236,6 @@
         <a href="Inamorato.html" class="link-btn">Read Full Poem →</a>
       </div>
     </div>
-  </div>
   </section>
 
   <footer id="connect" class="footer">
