@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inamorato | MJ Davis</title>
+  <title>Poetry | MJ Davis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -22,7 +22,7 @@
     body {
       background-color: #F6EBD3;
       color: #1F4A66;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Poppins', sans-serif;
       line-height: 1.6;
     }
 
@@ -40,7 +40,7 @@
     }
 
     .logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: 2px;
@@ -60,54 +60,92 @@
       opacity: 0.5;
     }
 
-    .poem-container {
-      max-width: 680px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 60px 24px 90px;
+    .section {
+      padding: 80px 8%;
+      border-top: 1px solid #E3D5B5;
+    }
+
+    .alt-bg {
+      background-color: #9CCBF0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: #24506E;
+    }
+
+    .poetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .poem-card {
+      background-color: #F6EBD3;
+      padding: 32px;
+      border: 1px solid #E3D5B5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poem-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: #24506E;
+      background-color: #FFE3C8;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .poem-card h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .poem-excerpt {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #24506E;
+      margin-bottom: 24px;
     }
 
     .link-btn {
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 14px;
       text-decoration: none;
       color: #1F4A66;
       font-size: 0.85rem;
       border-bottom: 1px solid #1F4A66;
       padding-bottom: 2px;
-      display: inline-block;
-      margin-bottom: 44px;
     }
 
-    .poem-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .poem-header h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.5rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-
-    .poem-date {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      color: #24506E;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .poem-centered {
-      font-family: 'Cormorant Garamond', serif;
-      text-align: center;
-    }
-
-    .poem-centered p {
-      font-size: 1.25rem;
-      line-height: 1.85;
-      margin-bottom: 26px;
-      color: #1F4A66;
+    .poem-card .link-btn {
+      align-self: flex-start;
+      margin-top: auto;
+      margin-bottom: 0;
     }
 
     .footer {
@@ -156,41 +194,90 @@
       --blush: #F3C6DD;
       --peach: #FFE3C8;
     }
-    body { font-family: 'Poppins', sans-serif; color: var(--ink); }
-    .logo, .hero h1, .section-header h2, .poem-header h1 {
-      font-family: 'Anton', sans-serif;
-      font-weight: 400;
-      letter-spacing: 1px;
+    body { font-family: 'Poppins', sans-serif; font-weight: 300; color: var(--ink); }
+
+    /* Headings: serif with italic accents */
+    h1, h2, h3, .logo, .card h3, .about-lists h3, .journal-item h3, .poem-card h3,
+    .section-header h2, .hero h1, .poem-header h1 { font-weight: 400; }
+    .hero h1, .section-header h2, .poem-header h1 {
+      font-family: 'Instrument Serif', serif;
       color: var(--sea);
+      letter-spacing: 0;
+      text-transform: none;
     }
-    .hero h1 { text-transform: uppercase; font-size: 3.2rem; line-height: 1.1; }
-    .btn, .btn-outline { border-radius: 999px; border-color: var(--sea-deep); }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; }
+    .hero h1 em { font-style: italic; }
+    .section-header h2 { font-size: 2.6rem; }
+    .poem-header h1 { font-size: 3rem; }
+    .card h3, .about-lists h3, .journal-item h3, .poem-card h3 { font-family: 'Instrument Serif', serif; color: var(--sea); font-size: 1.6rem; }
+    .poem-centered p { font-size: 1.4rem; }
+    .poem-excerpt { font-size: 1.3rem; color: var(--sea-deep); }
+
+    /* Nav: small spaced caps */
+    nav a { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+    .subtitle, .date, .poem-date, .poem-tag { font-weight: 500; }
+
+    /* Logo: spaced caps + script */
+    .logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
+    .logo-mj { font-family: 'Instrument Serif', serif; font-size: 1.5rem; letter-spacing: 0.32em; text-transform: uppercase; }
+    .logo-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 2.6rem; margin-left: -0.15em; letter-spacing: 0; transition: transform 0.4s ease; display: inline-block; }
+    .logo:hover .logo-name { transform: translateY(-3px) rotate(-3deg); }
+
+    /* Buttons & links */
+    .btn, .btn-outline { border-radius: 999px; border-color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
     .btn { background-color: var(--sea-deep); color: var(--sand); }
     .btn:hover { background-color: transparent; color: var(--sea-deep); }
     .btn-outline { color: var(--sea-deep); }
     .btn-outline:hover { background-color: var(--sea-deep); color: var(--sand); }
-    .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); }
-    .about-photo { background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
-    .img-box, .poem-card { border-radius: 12px; }
-    .grid .card:nth-child(1) .img-box { background-color: var(--peach); }
-    .grid .card:nth-child(2) .img-box { background-color: #DCEBF7; }
-    .grid .card:nth-child(3) .img-box { background-color: #ECE8FB; }
+    .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* About: smaller arch photo */
+    .about-grid { grid-template-columns: minmax(0, 260px) 1fr; gap: 56px; align-items: center; }
+    .about-photo { width: 100%; max-width: 260px; background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
+
+    /* Artwork: uniform, fitted, no visible box */
+    .grid { max-width: 860px; margin: 0 auto; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .img-box { height: auto; aspect-ratio: 4 / 5; padding: 0; background: transparent !important; border: none; border-radius: 6px; overflow: hidden; }
+    .img-box img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+    .card h3 { margin-top: 4px; }
+
+    .poem-card { border-radius: 12px; }
     .poem-tag { background-color: var(--lavender); color: #2D2A6B; border-radius: 999px; padding: 4px 12px; }
-    .poem-excerpt { color: var(--sea-deep); }
-    .poem-date { color: var(--sea-deep); }
-    .section-header span { color: var(--ink); }
+    .date { background-color: var(--lavender); color: #2D2A6B; border-radius: 999px; padding: 4px 12px; }
+    .poem-date, .section-header span { color: var(--ink); }
+
+    /* Featured in */
+    .featured-list { list-style: none; max-width: 860px; }
+    .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E3D5B5; text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
+    .featured-item a:hover { padding-left: 12px; }
+    .featured-pub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; color: var(--sea); }
+    .featured-title { font-size: 0.95rem; }
+    .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
+
+    /* Footer */
     .footer { background-color: var(--sea-deep); border-top: none; }
-    .footer .logo { color: var(--sand); }
+    .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
     .footer-note { color: #DCEBF7; }
     .socials a { color: var(--sand); }
     .copyright { color: #B8D4E4; }
     a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+
+    /* Phones */
+    @media (max-width: 760px) {
+      .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+      nav a { margin-left: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-photo { max-width: 220px; margin: 0 auto; }
+      .featured-item a { grid-template-columns: 1fr; gap: 4px; }
+    }
+
   </style>
 </head>
 <body>
 
   <header class="navbar">
-    <a href="index.html" class="logo">MJ DAVIS</a>
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
     <nav>
       <a href="AboutMe.html">About</a>
       <a href="Lifestyle.html">Lifestyle</a>
@@ -201,89 +288,57 @@
     </nav>
   </header>
 
-  <article class="poem-container">
-    <a href="Poetry.html" class="link-btn">← Back to Poetry</a>
-
-    <div class="poem-header">
-      <h1>Inamorato</h1>
-      <div class="poem-date">2026</div>
+  <section id="poetry" class="section alt-bg">
+    <div style="margin-bottom: 28px;">
+      <a href="index.html" class="link-btn">← Back to Home</a>
     </div>
 
-    <div class="poem-centered">
-      <p>
-        It was afternoon, he is in a blue suit.<br>
-        When two birds bumped to each other.<br>
-        There are so many creatures<br>
-        But they are the ones that met.
-      </p>
-
-      <p>
-        The melancholy eyes became brighter.<br>
-        But lost her path as she avoided.<br>
-        Flee to fear.<br>
-        Enter into hiding.
-      </p>
-
-      <p>
-        Day passed by.<br>
-        Wooden house is a hangout.<br>
-        Always hold on to gaze.
-      </p>
-
-      <p>
-        In a wide area often seen.<br>
-        Wondering the smile will notice.<br>
-        But the thorns spread around.<br>
-        Afraid to be pricked.
-      </p>
-
-      <p>
-        Lilac with a ball.<br>
-        Make him more aggressive.<br>
-        Whole period of enthusiasm.<br>
-        Ended to be poetry.
-      </p>
-
-      <p>
-        Decade passed.<br>
-        The feelings didn’t change.<br>
-        Inamorato will be forever.<br>
-        Though it’s just a daydream.
-      </p>
-
-      <p>
-        She has been tried to have courage.<br>
-        A portrait gift from a stranger.<br>
-        It was a happy feedback at first.<br>
-        But ended into sadness.
-      </p>
-
-      <p>
-        Past and Present it thought was a big day.<br>
-        Clueless from a hopeless heart.<br>
-        Pretending to be numb, but the truth is.<br>
-        His heart is already taken by someone.
-      </p>
-
-      <p>
-        Hoping the wind blows.<br>
-        Things will change.<br>
-        Miracles,<br>
-        for the lonely heart.
-      </p>
-
-      <p><strong>MJ Davis</strong></p>
+    <div class="section-header">
+      <h2>Selected Poetry</h2>
+      <span>Original verses & prose</span>
     </div>
-  </article>
+
+    <div class="poetry-grid">
+      <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
+        <h3>Stranded in the Galaxy</h3>
+        <p class="poem-excerpt">
+          "I wish I could rewind the day I met you,<br>
+          so I could avoid seeing you..."
+        </p>
+        <a href="StrandedintheGalaxy.html" class="link-btn">Read Full Poem →</a>
+      </div>
+
+      <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
+        <h3>My Inamorato</h3>
+        <p class="poem-excerpt">
+          "I never planned to carry you this long,<br>
+          yet somehow, you stayed..."
+        </p>
+        <a href="MyInamorato.html" class="link-btn">Read Full Poem →</a>
+      </div>
+
+      <div class="poem-card">
+        <span class="poem-tag">Poetry</span>
+        <h3>Inamorato</h3>
+        <p class="poem-excerpt">
+          "It was afternoon, he is in a blue suit.<br>
+          When two birds bumped to each other...."
+        </p>
+        <a href="Inamorato.html" class="link-btn">Read Full Poem →</a>
+      </div>
+    </div>
+  </section>
 
   <footer id="connect" class="footer">
-    <a href="index.html" class="logo">MJ DAVIS</a>
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
     <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
     <div class="socials">
-      <a href="https://www.instagram.com/janed_art23/" target="_blank">Instagram</a>
-      <a href="https://ko-fi.com/janed_art23" target="_blank">Ko-fi</a>
-      <a href="https://www.threads.com/@janed_art23" target="_blank">Threads</a>
-      <a href="#" target="_blank">Etsy Shop</a>
+      <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="#" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
     </div>
     <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
   </footer>
