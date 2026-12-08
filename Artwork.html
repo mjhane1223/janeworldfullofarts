@@ -6,7 +6,8 @@
   <title>Artworks & Print Shop | MJ Davis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -19,8 +20,8 @@
     }
 
     body {
-      background-color: #FAF8F5;
-      color: #1C1B1A;
+      background-color: #F6EBD3;
+      color: #1F4A66;
       font-family: 'Inter', sans-serif;
       line-height: 1.6;
     }
@@ -30,10 +31,10 @@
       justify-content: space-between;
       align-items: center;
       padding: 26px 8%;
-      border-bottom: 1px solid #EAE5DC;
+      border-bottom: 1px solid #E3D5B5;
       position: sticky;
       top: 0;
-      background-color: rgba(250, 248, 245, 0.95);
+      background-color: rgba(246, 235, 211, 0.95);
       backdrop-filter: blur(6px);
       z-index: 10;
     }
@@ -44,12 +45,12 @@
       font-weight: 600;
       letter-spacing: 2px;
       text-decoration: none;
-      color: #1C1B1A;
+      color: #1F4A66;
     }
 
     nav a {
       text-decoration: none;
-      color: #1C1B1A;
+      color: #1F4A66;
       margin-left: 24px;
       font-size: 0.88rem;
       transition: opacity 0.2s;
@@ -61,7 +62,7 @@
 
     .section {
       padding: 80px 8%;
-      border-top: 1px solid #EAE5DC;
+      border-top: 1px solid #E3D5B5;
     }
 
     .section-header {
@@ -81,7 +82,7 @@
 
     .section-header span {
       font-size: 0.85rem;
-      color: #7A746B;
+      color: #24506E;
     }
 
     .grid {
@@ -91,13 +92,13 @@
     }
 
     .img-box {
-      background-color: #EFECE6;
+      background-color: #FFE3C8;
       height: 380px;
       padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #E5DFD5;
+      border: 1px solid #E3D5B5;
       margin-bottom: 14px;
     }
 
@@ -118,27 +119,27 @@
 
     .card p {
       font-size: 0.85rem;
-      color: #6B655D;
+      color: #24506E;
       margin: 4px 0 10px;
     }
 
     .link-btn {
       text-decoration: none;
-      color: #1C1B1A;
+      color: #1F4A66;
       font-size: 0.85rem;
-      border-bottom: 1px solid #1C1B1A;
+      border-bottom: 1px solid #1F4A66;
       padding-bottom: 2px;
     }
 
     .footer {
       text-align: center;
       padding: 70px 8% 40px;
-      border-top: 1px solid #EAE5DC;
+      border-top: 1px solid #E3D5B5;
     }
 
     .footer-note {
       font-size: 0.9rem;
-      color: #6B655D;
+      color: #24506E;
       margin: 12px 0 24px;
     }
 
@@ -151,7 +152,7 @@
 
     .socials a {
       text-decoration: none;
-      color: #1C1B1A;
+      color: #1F4A66;
       font-size: 0.88rem;
       letter-spacing: 1px;
     }
@@ -162,8 +163,49 @@
 
     .copyright {
       font-size: 0.78rem;
-      color: #8C857B;
+      color: #24506E;
     }
+  
+    /* ===== Sea & Sky theme ===== */
+    :root {
+      --sand: #F6EBD3;
+      --sea: #2F6F94;
+      --sea-deep: #285F80;
+      --ink: #1F4A66;
+      --sky: #9CCBF0;
+      --lavender: #B8B4F0;
+      --blush: #F3C6DD;
+      --peach: #FFE3C8;
+    }
+    body { font-family: 'Poppins', sans-serif; color: var(--ink); }
+    .logo, .hero h1, .section-header h2, .poem-header h1 {
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--sea);
+    }
+    .hero h1 { text-transform: uppercase; font-size: 3.2rem; line-height: 1.1; }
+    .btn, .btn-outline { border-radius: 999px; border-color: var(--sea-deep); }
+    .btn { background-color: var(--sea-deep); color: var(--sand); }
+    .btn:hover { background-color: transparent; color: var(--sea-deep); }
+    .btn-outline { color: var(--sea-deep); }
+    .btn-outline:hover { background-color: var(--sea-deep); color: var(--sand); }
+    .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); }
+    .about-photo { background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
+    .img-box, .poem-card { border-radius: 12px; }
+    .grid .card:nth-child(1) .img-box { background-color: var(--peach); }
+    .grid .card:nth-child(2) .img-box { background-color: #DCEBF7; }
+    .grid .card:nth-child(3) .img-box { background-color: #ECE8FB; }
+    .poem-tag { background-color: var(--lavender); color: #2D2A6B; border-radius: 999px; padding: 4px 12px; }
+    .poem-excerpt { color: var(--sea-deep); }
+    .poem-date { color: var(--sea-deep); }
+    .section-header span { color: var(--ink); }
+    .footer { background-color: var(--sea-deep); border-top: none; }
+    .footer .logo { color: var(--sand); }
+    .footer-note { color: #DCEBF7; }
+    .socials a { color: var(--sand); }
+    .copyright { color: #B8D4E4; }
+    a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
   </style>
 </head>
 <body>
