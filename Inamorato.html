@@ -20,10 +20,56 @@
     }
 
     body {
+      position: relative;
       background-color: #F6EBD3;
       color: #1F4A66;
       font-family: 'Poppins', sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Water Waves in Background */
+    .poem-bg-waves {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-wave-band {
+      position: absolute;
+      left: 0;
+      width: 200%;
+      height: 150px;
+      background-repeat: repeat-x;
+      background-size: 50% 100%;
+    }
+
+    .bg-wave-back {
+      bottom: 92px;
+      opacity: 0.45;
+      animation: waveDrift 17s linear infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,62 C230,114 430,12 670,58 C910,104 1050,24 1200,62 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
+    }
+
+    .bg-wave-front {
+      bottom: 54px;
+      opacity: 0.6;
+      animation: waveDrift 11s linear reverse infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,6 480,104 740,56 C960,16 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
+    }
+
+    @keyframes waveDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .navbar,
+    .poem-container,
+    .footer {
+      position: relative;
+      z-index: 2;
     }
 
     .navbar {
@@ -34,8 +80,9 @@
       border-bottom: 1px solid #E3D5B5;
       position: sticky;
       top: 0;
-      background-color: rgba(246, 235, 211, 0.95);
-      backdrop-filter: blur(6px);
+      background-color: rgba(246, 235, 211, 0.72);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
       z-index: 10;
     }
 
@@ -61,10 +108,22 @@
     }
 
     .poem-container {
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
-      margin: 0 auto;
-      padding: 60px 24px 90px;
+      margin: 44px auto 88px;
+      padding: 44px 36px 56px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(246, 235, 211, 0.22) 100%
+      );
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      box-shadow:
+        0 14px 32px rgba(31, 74, 102, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
 
     .link-btn {
@@ -74,7 +133,7 @@
       border-bottom: 1px solid #1F4A66;
       padding-bottom: 2px;
       display: inline-block;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .poem-header {
@@ -217,7 +276,7 @@
     .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
 
     /* Footer */
-    .footer { background-color: var(--sea-deep); border-top: none; }
+    .footer { background-color: rgba(40, 95, 128, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: none; }
     .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
     .footer-note { color: #DCEBF7; }
     .socials a { color: var(--sand); }
@@ -229,14 +288,23 @@
       .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
       nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
       nav a { margin-left: 0; }
+      .poem-container { margin: 28px 5% 68px; padding: 28px 20px 38px; border-radius: 18px; }
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
       .about-photo { max-width: 220px; margin: 0 auto; }
       .featured-item a { grid-template-columns: 1fr; gap: 4px; }
     }
 
   </style>
+  <link rel="stylesheet" href="effects.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="effects.js" defer></script>
 </head>
 <body>
+
+  <div class="poem-bg-waves" aria-hidden="true">
+    <div class="bg-wave-band bg-wave-back"></div>
+    <div class="bg-wave-band bg-wave-front"></div>
+  </div>
 
   <header class="navbar">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
