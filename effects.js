@@ -11,7 +11,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   /* ---------- 0. Waves sa lahat ng pages + smooth page transition ---------- */
-  if (!document.querySelector('.bg-ocean-waves')) {
+if (!document.querySelector('.bg-ocean-waves, .poem-bg-waves, .about-bg-waves')) {
     const w = document.createElement('div');
     w.className = 'bg-ocean-waves';
     w.setAttribute('aria-hidden', 'true');
