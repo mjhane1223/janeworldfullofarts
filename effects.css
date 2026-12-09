@@ -242,8 +242,6 @@ html.cursor-on, html.cursor-on * { cursor: none !important; }
   from { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.6); }
   to   { opacity: 0;    transform: translate3d(var(--dx, 0), -52px, 0) scale(1.25); }
 }
-  to   { opacity: 0;   transform: translate(var(--dx, 0), -46px) scale(1.2); }
-}
 
 /* ---------- POLISH: smooth, scrollbar, watermark, artwork grid ---------- */
 
@@ -285,9 +283,6 @@ html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
   html { scrollbar-color: #9CCBF0 #F6EBD3; scrollbar-width: thin; }
 }
 
-/* Artwork grid: laging balanse, hindi nag-iiwan ng malaking espasyo */
-.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
-.grid > .card { flex: 1 1 260px; max-width: 330px; }
 
 /* Watermark + proteksyon ng artwork */
 .protected-artwork { position: relative; }
@@ -322,9 +317,76 @@ html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
 
 /* ---------- Para sa mga ayaw o hindi kayang may galaw ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *:not(.bubble), *:not(.bubble)::before, *:not(.bubble)::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .js .hero h1:not(.split) { opacity: 1; }
   html { scroll-behavior: auto; }
   body { animation: none; }
 }
+
+
+/* =========================================================
+   V2 FIXES
+   ========================================================= */
+
+/* Waves sa LAHAT ng pages (iniinject ng effects.js kung wala pa) */
+.bg-ocean-waves { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.bg-wave-band { position: absolute; left: 0; width: 200%; height: 140px; background-repeat: repeat-x; background-size: 50% 100%; }
+.bg-wave-1 { bottom: 88px; opacity: .35; animation: waveDrift 18s linear infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C240,110 440,12 680,58 C920,104 1060,24 1200,60 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E"); }
+.bg-wave-2 { bottom: 52px; opacity: .45; animation: waveDrift 12s linear reverse infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,8 480,102 740,54 C960,16 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E"); }
+@keyframes waveDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Consistent glass sa lahat ng cards/panels */
+.card, .journal-item, .glass-hero, .glass-box, .connect-card, .poem-centered, .featured-item a {
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 10px 30px rgba(40, 95, 128, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.card, .journal-item, .poem-card { transition: translate .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, background-color .45s ease; }
+.card:hover, .journal-item:hover { transform: none; translate: 0 -6px; box-shadow: 0 18px 44px rgba(40, 95, 128, 0.18); }
+.journal-item:hover h3.split .ch { animation: wave .9s ease both; animation-delay: calc(var(--i) * 35ms); }
+
+/* Mas malambot na galaw ng links/buttons/logo */
+a, button { transition-timing-function: cubic-bezier(.22,1,.36,1); }
+nav a { transition: opacity .4s ease, color .4s ease; }
+.logo { transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+.logo:hover { transform: translateY(-2px); }
+.logo:active { transform: scale(.97); transition-duration: .12s; }
+.link-btn { white-space: nowrap; }
+
+/* Artwork grid: 3 sa isang row, walang malaking espasyo */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; max-width: none; }
+.grid > .card { max-width: none; min-width: 0; }
+@media (max-width: 759px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
+  .grid .card { padding: 12px 12px 18px; }
+  .grid .card h3 { font-size: 1.25rem; }
+}
+@media (max-width: 479px) {
+  .grid { grid-template-columns: 1fr; }
+  .grid > .card:last-child:nth-child(odd) { width: auto; }
+}
+
+/* Lightbox: watermark sa mismong picture lang, malinis na arrows */
+.lb-imgwrap { position: relative; display: flex; border-radius: 10px; overflow: hidden; }
+.lb-imgwrap img { max-width: calc(92vw - 20px); max-height: 76vh; }
+.lb-figure.protected .lb-imgwrap::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='110' y='70' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 110 70)' font-family='Georgia,serif' font-style='italic' font-size='22' fill='white' fill-opacity='.42' stroke='%23285F80' stroke-opacity='.28' stroke-width='.7' paint-order='stroke'%3EMJ Davis%3C/text%3E%3C/svg%3E");
+  background-size: 220px 140px;
+}
+.lb-figure.protected::after { display: none; }
+.lb button { padding: 0; line-height: 0; }
+.lb button svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lb-prev, .lb-next { top: 50%; margin-top: -22px; }
+@media (max-width: 600px) { .lb-prev { left: 8px; } .lb-next { right: 8px; } }
+
+/* Contact / message form */
+.msg-form { display: grid; gap: 14px; }
+.msg-form textarea { min-height: 120px; resize: vertical; font: inherit; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
