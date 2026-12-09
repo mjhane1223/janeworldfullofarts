@@ -19,7 +19,10 @@
       --lavender: #B8B4F0;
       --blush: #F3C6DD;
       --peach: #FFE3C8;
-      --glass-form: rgba(244, 248, 251, 0.62);
+      --glass-shell: rgba(246, 235, 211, 0.34);
+      --glass-ocean: rgba(111, 168, 206, 0.44);
+      --glass-form: rgba(244, 248, 251, 0.42);
+      --glass-field: rgba(246, 235, 211, 0.48);
       --glass-border: rgba(255, 255, 255, 0.82);
     }
 
@@ -100,9 +103,9 @@
       border-bottom: 1px solid rgba(31, 74, 102, 0.12);
       position: sticky;
       top: 0;
-      background-color: rgba(246, 235, 211, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background-color: rgba(246, 235, 211, 0.62);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
       z-index: 20;
     }
 
@@ -181,7 +184,7 @@
       margin-bottom: 24px;
     }
 
-    /* Connect Section (Organic Wavy Ocean Panel + Glass Inspo Form) */
+    /* Connect Section (Full Frosted Glass Shell + Wavy Ocean Glass Panel) */
     .connect-section {
       max-width: 960px;
       margin: 56px auto 96px;
@@ -194,22 +197,25 @@
       grid-template-columns: 0.92fr 1.28fr;
       border-radius: 28px;
       overflow: hidden;
-      background: var(--glass-form);
-      backdrop-filter: blur(18px) saturate(130%);
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      background: var(--glass-shell);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 20px 48px rgba(31, 74, 102, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        0 20px 48px rgba(31, 74, 102, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .connect-ocean-panel {
       position: relative;
       padding: 44px 44px 44px 36px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 227, 200, 0.55), transparent 55%),
-        radial-gradient(circle at 80% 85%, rgba(184, 180, 240, 0.45), transparent 55%),
-        linear-gradient(160deg, #9CCBF0 0%, #5B9AC2 55%, #285F80 100%);
+        radial-gradient(circle at 20% 20%, rgba(255, 227, 200, 0.45), transparent 58%),
+        radial-gradient(circle at 80% 85%, rgba(184, 180, 240, 0.38), transparent 58%),
+        linear-gradient(160deg, rgba(156, 203, 240, 0.56) 0%, rgba(91, 154, 194, 0.58) 55%, rgba(40, 95, 128, 0.68) 100%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border-right: 1px solid rgba(255, 255, 255, 0.5);
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -217,7 +223,7 @@
       min-height: 360px;
     }
 
-    /* Smooth organic wave edge inspired by the welcome card */
+    /* Translucent frosted wave curve edge between left and right glass panels */
     .connect-ocean-panel::after {
       content: "";
       position: absolute;
@@ -227,7 +233,7 @@
       height: 100%;
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 400' preserveAspectRatio='none'%3E%3Cpath d='M36,0 L36,400 L12,400 C30,320 0,250 18,185 C35,120 4,65 18,0 Z' fill='rgba(244,248,251,0.78)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 400' preserveAspectRatio='none'%3E%3Cpath d='M36,0 L36,400 L12,400 C30,320 0,250 18,185 C35,120 4,65 18,0 Z' fill='rgba(244,248,251,0.42)'/%3E%3C/svg%3E");
       pointer-events: none;
     }
 
@@ -237,8 +243,10 @@
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      background-color: rgba(246, 235, 211, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      background-color: rgba(246, 235, 211, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       color: #FFFFFF;
       padding: 4px 12px;
       border-radius: 999px;
@@ -251,18 +259,19 @@
       font-weight: 400;
       line-height: 1.08;
       margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(31, 74, 102, 0.18);
     }
 
     .connect-ocean-panel p {
       font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .connect-perks {
       list-style: none;
       margin-top: 22px;
       font-size: 0.82rem;
-      color: #F6EBD3;
+      color: rgba(246, 235, 211, 0.95);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -273,9 +282,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: rgba(244, 248, 251, 0.45);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--glass-form);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
     }
 
     .connect-form-panel h2 {
@@ -324,9 +333,10 @@
       padding: 12px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.85);
-      background-color: rgba(246, 235, 211, 0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background-color: var(--glass-field);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
       color: var(--ink);
       font-family: 'Poppins', sans-serif;
       font-size: 0.85rem;
@@ -340,15 +350,15 @@
 
     .field-group input:focus,
     .field-group select:focus {
-      background-color: rgba(246, 235, 211, 0.88);
-      border-color: var(--sea);
+      background-color: rgba(246, 235, 211, 0.72);
+      border-color: rgba(255, 255, 255, 0.96);
       box-shadow: 0 0 0 3px rgba(47, 111, 148, 0.14);
     }
 
     .btn {
       display: inline-block;
       padding: 13px 30px;
-      border: 1px solid var(--sea-deep);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
       text-decoration: none;
       font-family: 'Poppins', sans-serif;
@@ -356,7 +366,9 @@
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      background-color: var(--sea-deep);
+      background-color: rgba(40, 95, 128, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--sand);
       transition: all 0.3s ease;
       cursor: pointer;
@@ -365,8 +377,9 @@
     }
 
     .btn:hover {
-      background-color: transparent;
+      background-color: rgba(246, 235, 211, 0.58);
       color: var(--sea-deep);
+      border-color: rgba(255, 255, 255, 0.85);
     }
 
     .form-status {
@@ -380,7 +393,10 @@
     .footer {
       text-align: center;
       padding: 64px 8% 40px;
-      background-color: var(--sea-deep);
+      background-color: rgba(40, 95, 128, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .footer .logo,
@@ -437,6 +453,8 @@
       .connect-ocean-panel {
         min-height: auto;
         padding: 32px 24px 42px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
       }
 
       .connect-ocean-panel::after {
@@ -446,7 +464,7 @@
         right: 0;
         width: 100%;
         height: 24px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0,28 L400,28 L400,10 C325,26 260,2 195,15 C130,28 65,4 0,16 Z' fill='rgba(244,248,251,0.78)'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0,28 L400,28 L400,10 C325,26 260,2 195,15 C130,28 65,4 0,16 Z' fill='rgba(244,248,251,0.42)'/%3E%3C/svg%3E");
       }
 
       .connect-form-panel {
