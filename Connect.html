@@ -50,7 +50,6 @@
       min-height: 100vh;
     }
 
-    /* Animated Water Waves in Connect Background */
     .connect-bg-waves {
       position: fixed;
       inset: 0;
@@ -94,7 +93,6 @@
       z-index: 2;
     }
 
-    /* Sticky Glass Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -106,7 +104,7 @@
       background-color: rgba(246, 235, 211, 0.62);
       backdrop-filter: blur(18px) saturate(135%);
       -webkit-backdrop-filter: blur(18px) saturate(135%);
-      z-index: 20;
+      z-index: 30;
     }
 
     nav a {
@@ -124,7 +122,6 @@
       opacity: 0.55;
     }
 
-    /* Logo with Continuous Gentle Wave Motion */
     .logo {
       display: inline-flex;
       align-items: baseline;
@@ -184,7 +181,6 @@
       margin-bottom: 24px;
     }
 
-    /* Connect Section (Full Frosted Glass Shell + Wavy Ocean Glass Panel) */
     .connect-section {
       max-width: 960px;
       margin: 56px auto 96px;
@@ -223,7 +219,6 @@
       min-height: 360px;
     }
 
-    /* Translucent frosted wave curve edge between left and right glass panels */
     .connect-ocean-panel::after {
       content: "";
       position: absolute;
@@ -327,7 +322,6 @@
       padding-left: 6px;
     }
 
-    /* Translucent Frosted Glass Input & Select Boxes */
     .field-group input,
     .field-group select {
       width: 100%;
@@ -402,7 +396,6 @@
       min-height: 20px;
     }
 
-    /* Footer */
     .footer {
       text-align: center;
       padding: 64px 8% 40px;
@@ -410,6 +403,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 15;
     }
 
     .footer .logo,
@@ -537,7 +531,6 @@
         <h2>Join the list</h2>
         <p class="connect-hint">Fill out the form below to receive updates and a welcome note.</p>
 
-        <!-- Ilagay sa action="" ang Brevo form endpoint URL mo para matic ang welcome email -->
         <form id="subscribe-form" action="" method="POST">
           <div class="form-grid">
             <div class="field-group">
