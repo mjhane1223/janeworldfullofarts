@@ -9,14 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
-    .logo {
-  font-family: 'Instrument Serif', serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-decoration: none;
-  color: #1F4A66;
-}
+    :root {
+      --sand: #F6EBD3;
+      --sea: #2F6F94;
+      --sea-deep: #285F80;
+      --ink: #1F4A66;
+      --sky: #9CCBF0;
+      --lavender: #B8B4F0;
+      --blush: #F3C6DD;
+      --peach: #FFE3C8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,9 +31,10 @@
     }
 
     body {
-      background-color: #F6EBD3;
-      color: #1F4A66;
+      background-color: var(--sand);
+      color: var(--ink);
       font-family: 'Poppins', sans-serif;
+      font-weight: 300;
       line-height: 1.6;
     }
 
@@ -47,23 +51,50 @@
       z-index: 10;
     }
 
-    .logo {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-    }
-
     nav a {
       text-decoration: none;
-      color: #1F4A66;
+      color: var(--ink);
       margin-left: 24px;
-      font-size: 0.88rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       transition: opacity 0.2s;
     }
 
     nav a:hover {
       opacity: 0.5;
+    }
+
+    /* Logo: spaced caps + script */
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      text-decoration: none;
+      color: var(--sea);
+      line-height: 1;
+    }
+
+    .logo-mj {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+
+    .logo-name {
+      font-family: 'Mrs Saint Delafield', cursive;
+      font-size: 2.6rem;
+      font-weight: 400;
+      margin-left: -0.15em;
+      letter-spacing: 0;
+      transition: transform 0.4s ease;
+      display: inline-block;
+    }
+
+    .logo:hover .logo-name {
+      transform: translateY(-3px) rotate(-3deg);
     }
 
     .hero {
@@ -75,6 +106,7 @@
 
     .subtitle {
       font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 3px;
       color: #24506E;
       margin-bottom: 18px;
@@ -82,238 +114,72 @@
 
     .hero h1 {
       font-family: 'Instrument Serif', serif;
-      font-size: 3.3rem;
-      font-weight: 500;
-      line-height: 1.15;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--sea);
       margin-bottom: 34px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .btn, .btn-outline {
       display: inline-block;
       padding: 12px 26px;
-      border: 1px solid #1F4A66;
+      border: 1px solid var(--sea-deep);
+      border-radius: 999px;
       text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       transition: all 0.3s;
     }
 
     .btn {
-      background-color: #1F4A66;
-      color: #F6EBD3;
+      background-color: var(--sea-deep);
+      color: var(--sand);
     }
 
     .btn:hover {
       background-color: transparent;
-      color: #1F4A66;
+      color: var(--sea-deep);
     }
 
     .btn-outline {
-      color: #1F4A66;
+      color: var(--sea-deep);
     }
 
     .btn-outline:hover {
-      background-color: #1F4A66;
-      color: #F6EBD3;
-    }
-
-    .section {
-      padding: 80px 8%;
-      border-top: 1px solid #E3D5B5;
-    }
-
-    .alt-bg {
-      background-color: #9CCBF0;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 40px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .section-header h2 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 2.2rem;
-      font-weight: 500;
-    }
-
-    .section-header span {
-      font-size: 0.85rem;
-      color: #24506E;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 44px;
-      align-items: start;
-    }
-
-    .about-photo {
-      background-color: #FFE3C8;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border: 1px solid #E3D5B5;
-    }
-
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .about-story p {
-      font-size: 0.96rem;
-      color: #1F4A66;
-      margin-bottom: 18px;
-    }
-
-    .about-lists {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid #E3D5B5;
-    }
-
-    .about-lists h3 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-    }
-
-    .about-lists ul {
-      list-style: none;
-      font-size: 0.88rem;
-      color: #24506E;
-    }
-
-    .about-lists li {
-      margin-bottom: 6px;
-    }
-
-    .journal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .journal-item {
-      padding-bottom: 24px;
-      border-bottom: 1px solid #E3D5B5;
-    }
-
-    .date {
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      color: #24506E;
-    }
-
-    .journal-item h3 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.55rem;
-      margin: 6px 0;
-    }
-
-    .journal-item p {
-      font-size: 0.92rem;
-      color: #24506E;
-      margin-bottom: 12px;
-    }
-
-    .poetry-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 32px;
-    }
-
-    .poem-card {
-      background-color: #F6EBD3;
-      padding: 32px;
-      border: 1px solid #E3D5B5;
-    }
-
-    .poem-card h3 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      margin-bottom: 14px;
-    }
-
-    .poem-excerpt {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: #24506E;
-      margin-bottom: 18px;
-    }
- 
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 32px;
-    }
-.img-box {
-  background-color: #FFE3C8;
-  height: 380px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #E3D5B5;
-  margin-bottom: 14px;
-}
-
-.img-box img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-    .card h3 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      color: #24506E;
-      margin: 4px 0 10px;
-    }
-
-    .link-btn {
-      text-decoration: none;
-      color: #1F4A66;
-      font-size: 0.85rem;
-      border-bottom: 1px solid #1F4A66;
-      padding-bottom: 2px;
+      background-color: var(--sea-deep);
+      color: var(--sand);
     }
 
     .footer {
       text-align: center;
       padding: 70px 8% 40px;
-      border-top: 1px solid #E3D5B5;
+      background-color: var(--sea-deep);
+      border-top: none;
+    }
+
+    .footer .logo,
+    .footer .logo-mj,
+    .footer .logo-name {
+      color: var(--sand);
     }
 
     .footer-note {
       font-size: 0.9rem;
-      color: #24506E;
+      color: #DCEBF7;
       margin: 12px 0 24px;
     }
 
@@ -322,11 +188,12 @@
       justify-content: center;
       gap: 24px;
       margin-bottom: 32px;
+      flex-wrap: wrap;
     }
 
     .socials a {
       text-decoration: none;
-      color: #1F4A66;
+      color: var(--sand);
       font-size: 0.88rem;
       letter-spacing: 1px;
     }
@@ -337,99 +204,36 @@
 
     .copyright {
       font-size: 0.78rem;
-      color: #24506E;
+      color: #B8D4E4;
     }
-  
-    /* ===== Sea & Sky theme ===== */
-    :root {
-      --sand: #F6EBD3;
-      --sea: #2F6F94;
-      --sea-deep: #285F80;
-      --ink: #1F4A66;
-      --sky: #9CCBF0;
-      --lavender: #B8B4F0;
-      --blush: #F3C6DD;
-      --peach: #FFE3C8;
+
+    a:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
     }
-    body { font-family: 'Poppins', sans-serif; font-weight: 300; color: var(--ink); }
 
-    /* Headings: serif with italic accents */
-    h1, h2, h3, .logo, .card h3, .about-lists h3, .journal-item h3, .poem-card h3,
-    .section-header h2, .hero h1, .poem-header h1 { font-weight: 400; }
-    .hero h1, .section-header h2, .poem-header h1 {
-      font-family: 'Instrument Serif', serif;
-      color: var(--sea);
-      letter-spacing: 0;
-      text-transform: none;
-    }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; }
-    .hero h1 em { font-style: italic; }
-    .section-header h2 { font-size: 2.6rem; }
-    .poem-header h1 { font-size: 3rem; }
-    .card h3, .about-lists h3, .journal-item h3, .poem-card h3 { font-family: 'Instrument Serif', serif; color: var(--sea); font-size: 1.6rem; }
-    .poem-centered p { font-size: 1.4rem; }
-    .poem-excerpt { font-size: 1.3rem; color: var(--sea-deep); }
-
-    /* Nav: small spaced caps */
-    nav a { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-    .subtitle, .date, .poem-date, .poem-tag { font-weight: 500; }
-
-    /* Logo: spaced caps + script */
-    .logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
-    .logo-mj { font-family: 'Instrument Serif', serif; font-size: 1.5rem; letter-spacing: 0.32em; text-transform: uppercase; }
-    .logo-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 2.6rem; margin-left: -0.15em; letter-spacing: 0; transition: transform 0.4s ease; display: inline-block; }
-    .logo:hover .logo-name { transform: translateY(-3px) rotate(-3deg); }
-
-    /* Buttons & links */
-    .btn, .btn-outline { border-radius: 999px; border-color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
-    .btn { background-color: var(--sea-deep); color: var(--sand); }
-    .btn:hover { background-color: transparent; color: var(--sea-deep); }
-    .btn-outline { color: var(--sea-deep); }
-    .btn-outline:hover { background-color: var(--sea-deep); color: var(--sand); }
-    .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
-
-    /* About: smaller arch photo */
-    .about-grid { grid-template-columns: minmax(0, 260px) 1fr; gap: 56px; align-items: center; }
-    .about-photo { width: 100%; max-width: 260px; background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
-
-    /* Artwork: uniform, fitted, no visible box */
-    .grid { max-width: 860px; margin: 0 auto; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .img-box { height: auto; aspect-ratio: 4 / 5; padding: 0; background: transparent !important; border: none; border-radius: 6px; overflow: hidden; }
-    .img-box img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
-    .card h3 { margin-top: 4px; }
-
-    .poem-card { border-radius: 12px; }
-    .poem-tag { background-color: var(--lavender); color: #2D2A6B; border-radius: 999px; padding: 4px 12px; }
-    .date { background-color: var(--lavender); color: #2D2A6B; border-radius: 999px; padding: 4px 12px; }
-    .poem-date, .section-header span { color: var(--ink); }
-
-    /* Featured in */
-    .featured-list { list-style: none; max-width: 860px; }
-    .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E3D5B5; text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
-    .featured-item a:hover { padding-left: 12px; }
-    .featured-pub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; color: var(--sea); }
-    .featured-title { font-size: 0.95rem; }
-    .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
-
-    /* Footer */
-    .footer { background-color: var(--sea-deep); border-top: none; }
-    .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
-    .footer-note { color: #DCEBF7; }
-    .socials a { color: var(--sand); }
-    .copyright { color: #B8D4E4; }
-    a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
-
-    /* Phones */
     @media (max-width: 760px) {
-      .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
-      nav a { margin-left: 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .about-photo { max-width: 220px; margin: 0 auto; }
-      .featured-item a { grid-template-columns: 1fr; gap: 4px; }
-    }
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 6%;
+      }
 
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 16px;
+      }
+
+      nav a {
+        margin-left: 0;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="effects.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="effects.js" defer></script>
 </head>
 <body>
 
@@ -455,7 +259,7 @@
   </section>
 
   <footer id="connect" class="footer">
-  <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
     <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
     <div class="socials">
       <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
