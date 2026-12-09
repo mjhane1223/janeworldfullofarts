@@ -390,3 +390,11 @@ nav a { transition: opacity .4s ease, color .4s ease; }
 .msg-form { display: grid; gap: 14px; }
 .msg-form textarea { min-height: 120px; resize: vertical; font: inherit; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+
+/* Walang horizontal scroll sa mobile */
+html, body { max-width: 100%; overflow-x: clip; }
+@supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }
+@media (max-width: 760px) {
+  .poem-container, .section, .connect-section { width: auto; max-width: 100%; }
+}
