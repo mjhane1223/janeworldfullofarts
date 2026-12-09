@@ -9,6 +9,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
+  
+  .logo {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--sea);
+  line-height: 1;
+}
+
+.logo-mj {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  display: inline-block;
+  animation: mjBob 4.5s ease-in-out infinite;
+}
+
+.logo-name {
+  font-family: 'Mrs Saint Delafield', cursive;
+  font-size: 2.65rem;
+  font-weight: 400;
+  margin-left: -0.15em;
+  letter-spacing: 0;
+  display: inline-block;
+  transform-origin: left center;
+  animation: davisWave 4.5s ease-in-out infinite;
+  transition: transform 0.35s ease;
+}
+
+.logo:hover .logo-name {
+  animation-play-state: paused;
+  transform: translateY(-4px) rotate(-4deg);
+}
+
+@keyframes mjBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes davisWave {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  35% { transform: translateY(-3.5px) rotate(-3deg); }
+  70% { transform: translateY(1.5px) rotate(1.5deg); }
+}
     * {
       box-sizing: border-box;
       margin: 0;
