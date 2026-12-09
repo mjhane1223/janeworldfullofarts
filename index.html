@@ -47,7 +47,6 @@
       min-height: 100vh;
     }
 
-    /* Persistent Ambient Ocean Waves in Background */
     .bg-ocean-waves {
       position: fixed;
       inset: 0;
@@ -92,7 +91,6 @@
       z-index: 2;
     }
 
-    /* Sticky Glass Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -122,7 +120,6 @@
       opacity: 0.55;
     }
 
-    /* Logo with Continuous Gentle Wave Motion */
     .logo {
       display: inline-flex;
       align-items: baseline;
@@ -169,7 +166,6 @@
       70% { transform: translateY(1.5px) rotate(1.5deg); }
     }
 
-    /* Ocean Hero */
     .hero {
       text-align: center;
       padding: 96px 8% 44px;
@@ -177,7 +173,6 @@
       margin: 0 auto;
     }
 
-    /* Frosted Glass Box matching About Me glass look (buttons stay crisp/solid) */
     .glass-hero {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
@@ -241,6 +236,7 @@
     .btn:hover {
       background-color: transparent;
       color: var(--sea-deep);
+      transform: translateY(-2px);
     }
 
     .btn-outline {
@@ -251,9 +247,9 @@
     .btn-outline:hover {
       background-color: var(--sea-deep);
       color: var(--sand);
+      transform: translateY(-2px);
     }
 
-    /* Animated Wave Divider */
     .wave-strip {
       position: relative;
       width: 100%;
@@ -283,11 +279,11 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,5 480,105 740,56 C960,15 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23D5E8F5'/%3E%3C/svg%3E");
     }
 
-    /* Footer */
     .footer {
       text-align: center;
       padding: 64px 8% 40px;
       background-color: var(--sea-deep);
+      z-index: 15;
     }
 
     .footer .logo,
