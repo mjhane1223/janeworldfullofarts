@@ -7,8 +7,33 @@
 
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fine = matchMedia('(any-pointer: fine)').matches || !matchMedia('(pointer: coarse)').matches;
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- 0. Waves sa lahat ng pages + smooth page transition ---------- */
+  if (!document.querySelector('.bg-ocean-waves')) {
+    const w = document.createElement('div');
+    w.className = 'bg-ocean-waves';
+    w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<div class="bg-wave-band bg-wave-1"></div><div class="bg-wave-band bg-wave-2"></div>';
+    document.body.insertBefore(w, document.body.firstChild);
+  }
+  addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self') return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return;
+    const same = u.pathname === location.pathname;
+    if (same && u.hash) return;                       // anchor sa same page: native smooth scroll
+    e.preventDefault();
+    if (same) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }  // logo sa same page
+    if (reduce) { location.href = a.href; return; }
+    document.documentElement.classList.add('leaving');
+    setTimeout(() => { location.href = a.href; }, 260);
+  });
+
 
   /* ---------- 1. Titles: letra-letra, gradient, sumasayaw sa hover ---------- */
   const C1 = [40, 95, 128], C2 = [47, 120, 200], C3 = [111, 99, 208];
@@ -55,7 +80,7 @@
     return total;
   }
 
-  $$('.hero h1, .section-header h2, .poem-header h1, .card h3, .poem-card h3').forEach(el => {
+  $$('.hero h1, .section-header h1, .section-header h2, .poem-header h1, .card h3, .poem-card h3, .journal-item h3, .about-lists h3, .connect-form-panel h2').forEach(el => {
     const total = splitHeading(el);
     if (el.matches('.hero h1') && !reduce) {
       el.classList.add('intro');
@@ -65,7 +90,7 @@
 
   /* ---------- 2. Reveal habang nagsa-scroll ---------- */
   const revealSel = [
-    '.hero > :not(h1)', '.section-header', '.about-grid > *', '.about-lists > div',
+    '.hero > :not(h1)', '.section-header', '.connect-card', '.about-grid > *', '.about-lists > div',
     '.poem-card', '.card', '.featured-item', '.journal-item',
     '.poem-header', '.poem-centered p', '.footer > *'
   ].join(',');
@@ -92,10 +117,10 @@
   lb.setAttribute('aria-label', 'Image viewer');
   lb.innerHTML =
     '<div class="lb-backdrop"></div>' +
-    '<figure class="lb-figure"><img alt=""><figcaption></figcaption></figure>' +
-    '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
-    '<button type="button" class="lb-nav lb-prev" aria-label="Previous">&lsaquo;</button>' +
-    '<button type="button" class="lb-nav lb-next" aria-label="Next">&rsaquo;</button>';
+    '<figure class="lb-figure"><div class="lb-imgwrap"><img alt="" draggable="false"></div><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="lb-nav lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="lb-nav lb-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
   document.body.appendChild(lb);
 
   const lbImg = lb.querySelector('img');
@@ -103,6 +128,8 @@
   const lbClose = lb.querySelector('.lb-close');
   const lbPrev = lb.querySelector('.lb-prev');
   const lbNext = lb.querySelector('.lb-next');
+  const lbFig = lb.querySelector('.lb-figure');
+  lb.addEventListener('contextmenu', e => e.preventDefault());
   let lbList = [], lbIndex = 0, lastFocus = null;
 
   function lbShow(n) {
@@ -115,6 +142,7 @@
     const imgs = $$('img', box);
     lbList = imgs.map(im => ({ src: im.currentSrc || im.src, alt: im.alt || '' }));
     lastFocus = document.activeElement;
+    lbFig.classList.toggle('protected', box.classList.contains('protected-artwork'));
     lbPrev.hidden = lbNext.hidden = lbList.length < 2;
     lbShow(Math.max(0, imgs.findIndex(im => im.classList.contains('on'))));
     lb.hidden = false;
@@ -180,6 +208,10 @@
         }, AUTOPLAY_MS + Math.random() * 1200);
       }
     }
+    if (box.classList.contains('protected-artwork')) {
+      box.addEventListener('contextmenu', e => e.preventDefault());
+      box.addEventListener('dragstart', e => e.preventDefault());
+    }
     box.addEventListener('click', () => lbOpen(box));
     box.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(box); }
@@ -187,7 +219,7 @@
   });
 
   /* ---------- 5. Custom cursor (desktop lang) ---------- */
-  if (fine && !reduce) {
+  if (fine) {
     const dot = document.createElement('div');
     dot.className = 'cursor-dot';
     const ring = document.createElement('div');
@@ -210,7 +242,7 @@
       b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX + Math.random() * 16 - 8) +
         'px;top:' + (e.clientY + Math.random() * 10) + 'px;--dx:' + (Math.random() * 30 - 15) + 'px';
       document.body.appendChild(b);
-      b.addEventListener('animationend', () => { b.remove(); bubbles--; });
+      setTimeout(() => { b.remove(); bubbles--; }, 1700);
     }
 
     addEventListener('mousemove', e => {
