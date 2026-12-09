@@ -3,26 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me | MJ Davis</title>
+  <title>MJ Davis | Lifestyle, Poetry & Art</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --sand: #F6EBD3;
-      --sea: #2F6F94;
-      --sea-deep: #285F80;
-      --ink: #1F4A66;
-      --sky: #9CCBF0;
-      --sky-mist: #CBE2F2;
-      --lavender: #B8B4F0;
-      --blush: #F3C6DD;
-      --peach: #FFE3C8;
-      --glass-card: rgba(246, 235, 211, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.8);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -34,175 +20,85 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(255, 227, 200, 0.65), transparent 42%),
-        radial-gradient(circle at 85% 28%, rgba(156, 203, 240, 0.55), transparent 45%),
-        linear-gradient(180deg, #F6EBD3 0%, #E7F0F6 56%, #C5E0F2 100%);
-      color: var(--ink);
+      background-color: #F6EBD3;
+      color: #1F4A66;
       font-family: 'Poppins', sans-serif;
-      font-weight: 300;
       line-height: 1.6;
-      overflow-x: hidden;
     }
 
-    /* Sticky Glass Navbar */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 8%;
-      border-bottom: 1px solid rgba(31, 74, 102, 0.12);
+      padding: 26px 8%;
+      border-bottom: 1px solid #E3D5B5;
       position: sticky;
       top: 0;
-      background-color: rgba(246, 235, 211, 0.76);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      z-index: 20;
+      background-color: rgba(246, 235, 211, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
     }
 
     nav a {
       text-decoration: none;
-      color: var(--ink);
+      color: #1F4A66;
       margin-left: 24px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.88rem;
       transition: opacity 0.2s;
     }
 
     nav a:hover {
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
-    /* Logo with Continuous Gentle Wave Motion */
-    .logo {
-      display: inline-flex;
-      align-items: baseline;
-      text-decoration: none;
-      color: var(--sea);
-      line-height: 1;
-    }
-
-    .logo-mj {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      display: inline-block;
-      animation: mjBob 4.5s ease-in-out infinite;
-    }
-
-    .logo-name {
-      font-family: 'Mrs Saint Delafield', cursive;
-      font-size: 2.65rem;
-      font-weight: 400;
-      margin-left: -0.15em;
-      letter-spacing: 0;
-      display: inline-block;
-      transform-origin: left center;
-      animation: davisWave 4.5s ease-in-out infinite;
-      transition: transform 0.35s ease;
-    }
-
-    .logo:hover .logo-name {
-      animation-play-state: paused;
-      transform: translateY(-4px) rotate(-4deg);
-    }
-
-    @keyframes mjBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2px); }
-    }
-
-    @keyframes davisWave {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      35% { transform: translateY(-3.5px) rotate(-3deg); }
-      70% { transform: translateY(1.5px) rotate(1.5deg); }
-    }
-
-    /* Sections */
     .section {
-      padding: 72px 8%;
+      padding: 80px 8%;
+      border-top: 1px solid #E3D5B5;
     }
 
-    .section-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .glass-panel {
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-      border-radius: 30px;
-      padding: 44px 7%;
-      box-shadow:
-        0 20px 50px rgba(31, 74, 102, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.78);
-    }
-
-    .back-wrap {
-      margin-bottom: 26px;
-    }
-
-    .link-btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--sea-deep);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--sea-deep);
-      padding-bottom: 3px;
-      transition: opacity 0.2s ease;
-    }
-
-    .link-btn:hover {
-      opacity: 0.65;
+    .alt-bg {
+      background-color: #9CCBF0;
     }
 
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .section-header h1,
     .section-header h2 {
       font-family: 'Instrument Serif', serif;
-      font-size: 2.6rem;
-      font-weight: 400;
-      color: var(--sea);
-      line-height: 1.1;
+      font-size: 2.2rem;
+      font-weight: 500;
     }
 
     .section-header span {
       font-size: 0.85rem;
-      color: var(--ink);
+      color: #24506E;
     }
 
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 260px) 1fr;
-      gap: 48px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 44px;
+      align-items: start;
     }
 
     .about-photo {
-      width: 100%;
-      max-width: 260px;
+      background-color: #FFE3C8;
       aspect-ratio: 4 / 5;
       overflow: hidden;
-      background-color: var(--lavender);
-      border-radius: 999px 999px 12px 12px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid #E3D5B5;
     }
 
     .about-photo img {
@@ -213,25 +109,23 @@
     }
 
     .about-story p {
-      font-size: 0.95rem;
-      color: var(--ink);
-      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: #1F4A66;
+      margin-bottom: 18px;
     }
 
     .about-lists {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 24px;
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(31, 74, 102, 0.16);
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #E3D5B5;
     }
 
     .about-lists h3 {
       font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--sea);
+      font-size: 1.3rem;
       margin-bottom: 10px;
     }
 
@@ -245,63 +139,23 @@
       margin-bottom: 6px;
     }
 
-    /* Featured In */
-    .featured-list {
-      list-style: none;
-    }
-
-    .featured-item a {
-      display: grid;
-      grid-template-columns: minmax(110px, 190px) 1fr auto;
-      gap: 20px;
-      align-items: baseline;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(31, 74, 102, 0.16);
+    .link-btn {
       text-decoration: none;
-      color: var(--ink);
-      transition: padding-left 0.3s ease;
+      color: #1F4A66;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #1F4A66;
+      padding-bottom: 2px;
     }
 
-    .featured-item a:hover {
-      padding-left: 12px;
-    }
-
-    .featured-pub {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-size: 1.3rem;
-      color: var(--sea);
-    }
-
-    .featured-title {
-      font-size: 0.95rem;
-    }
-
-    .featured-go {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--sea-deep);
-    }
-
-    /* Footer */
     .footer {
       text-align: center;
-      padding: 64px 8% 40px;
-      background-color: var(--sea-deep);
-      border-top: none;
-    }
-
-    .footer .logo,
-    .footer .logo-mj,
-    .footer .logo-name {
-      color: var(--sand);
+      padding: 70px 8% 40px;
+      border-top: 1px solid #E3D5B5;
     }
 
     .footer-note {
       font-size: 0.9rem;
-      color: #DCEBF7;
+      color: #24506E;
       margin: 12px 0 24px;
     }
 
@@ -310,77 +164,125 @@
       justify-content: center;
       gap: 24px;
       margin-bottom: 32px;
-      flex-wrap: wrap;
     }
 
     .socials a {
       text-decoration: none;
-      color: var(--sand);
+      color: #1F4A66;
       font-size: 0.88rem;
       letter-spacing: 1px;
     }
 
     .socials a:hover {
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     .copyright {
       font-size: 0.78rem;
-      color: #B8D4E4;
+      color: #24506E;
     }
 
-    a:focus-visible {
-      outline: 2px solid var(--lavender);
-      outline-offset: 3px;
+    /* ===== Sea & Sky theme ===== */
+    :root {
+      --sand: #F6EBD3;
+      --sea: #2F6F94;
+      --sea-deep: #285F80;
+      --ink: #1F4A66;
+      --sky: #9CCBF0;
+      --lavender: #B8B4F0;
+      --blush: #F3C6DD;
+      --peach: #FFE3C8;
+    }
+    body { font-family: 'Poppins', sans-serif; font-weight: 300; color: var(--ink); }
+
+    /* Headings: serif with italic accents */
+    h1, h2, h3, .logo, .card h3, .about-lists h3, .journal-item h3, .poem-card h3,
+    .section-header h2 { font-weight: 400; }
+    .section-header h2 {
+      font-family: 'Instrument Serif', serif;
+      color: var(--sea);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 2.6rem;
+    }
+    .card h3, .about-lists h3, .journal-item h3, .poem-card h3 { font-family: 'Instrument Serif', serif; color: var(--sea); font-size: 1.6rem; }
+
+    /* Nav: small spaced caps */
+    nav a { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+    .date, .poem-date, .poem-tag { font-weight: 500; }
+
+    /* Logo: spaced caps + script + wave animation */
+    .logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
+    .logo-mj {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      display: inline-block;
+      animation: mjBob 4.5s ease-in-out infinite;
+    }
+    .logo-name {
+      font-family: 'Mrs Saint Delafield', cursive;
+      font-size: 2.6rem;
+      margin-left: -0.15em;
+      letter-spacing: 0;
+      display: inline-block;
+      transform-origin: left center;
+      animation: davisWave 4.5s ease-in-out infinite;
+      transition: transform 0.4s ease;
+    }
+    .logo:hover .logo-name {
+      animation-play-state: paused;
+      transform: translateY(-3px) rotate(-3deg);
     }
 
+    @keyframes mjBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes davisWave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-3.5px) rotate(-3deg); }
+      70% { transform: translateY(1.5px) rotate(1.5deg); }
+    }
+
+    /* Buttons & links */
+    .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; display: inline-block; }
+
+    /* About: smaller arch photo */
+    .about-grid { grid-template-columns: minmax(0, 260px) 1fr; gap: 56px; align-items: center; }
+    .about-photo { width: 100%; max-width: 260px; background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
+
+    /* Featured in */
+    .featured-list { list-style: none; max-width: 860px; }
+    .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E3D5B5; text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
+    .featured-item a:hover { padding-left: 12px; }
+    .featured-pub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; color: var(--sea); }
+    .featured-title { font-size: 0.95rem; }
+    .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
+
+    /* Footer */
+    .footer { background-color: var(--sea-deep); border-top: none; }
+    .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
+    .footer-note { color: #DCEBF7; }
+    .socials a { color: var(--sand); }
+    .copyright { color: #B8D4E4; }
+    a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+
+    /* Phones */
     @media (max-width: 760px) {
-      .navbar {
-        flex-direction: column;
-        gap: 12px;
-        padding: 18px 6%;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px 16px;
-      }
-
-      nav a {
-        margin-left: 0;
-      }
-
-      .section {
-        padding: 44px 5%;
-      }
-
-      .glass-panel {
-        padding: 32px 22px;
-        border-radius: 24px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .about-photo {
-        max-width: 220px;
-        margin: 0 auto;
-      }
-
-      .featured-item a {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
+      .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+      nav a { margin-left: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-photo { max-width: 220px; margin: 0 auto; }
+      .featured-item a { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
   <link rel="stylesheet" href="effects.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
-  <script src="music.js" defer></script>
 </head>
 <body>
 
@@ -396,65 +298,58 @@
     </nav>
   </header>
 
-  <section id="about" class="section">
-    <div class="section-inner glass-panel">
-      <div class="back-wrap">
-        <a href="index.html" class="link-btn">← Back to Home</a>
+  <section id="about" class="section alt-bg">
+    <div style="margin-bottom: 28px;">
+      <a href="index.html" class="link-btn">← Back to Home</a>
+    </div>
+    <div class="section-header">
+      <h2>About Me</h2>
+      <span>Nice to meet you here</span>
+    </div>
+    <div class="about-grid">
+      <!-- Para sa nagpapalit-palit na pictures: ilagay ang iba pang file sa data-images, hal. data-images="pic2.jpeg,pic3.jpeg" -->
+      <div class="about-photo" data-images="">
+        <img src="meintheyellow.jpeg" alt="MJ portrait">
       </div>
+      <div class="about-story">
+        <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
+        <p>By background I'm in IT, and on the side I love sketching, making illustrations, writing poetry, and building small creative projects whenever inspiration hits.</p>
+        <p>When I'm not at my screen, you'll probably find me enjoying reading books, hunting for cozy aesthetics, or working on personal art pieces.</p>
 
-      <div class="section-header">
-        <h1>About Me</h1>
-        <span>Nice to meet you here</span>
-      </div>
-
-      <div class="about-grid">
-        <!-- Para sa nagpapalit-palit na pictures: ilagay ang iba pang file sa data-images, hal. data-images="pic2.jpeg,pic3.jpeg" -->
-        <div class="about-photo" data-images="">
-          <img src="meintheyellow.jpeg" alt="MJ portrait">
-        </div>
-
-        <div class="about-story">
-          <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
-          <p>By background I'm in IT, and on the side I love sketching, making illustrations, writing poetry, and building small creative projects whenever inspiration hits.</p>
-          <p>When I'm not at my screen, you'll probably find me enjoying reading books, hunting for cozy aesthetics, or working on personal art pieces.</p>
-
-          <div class="about-lists">
-            <div>
-              <h3>What I Do</h3>
-              <ul>
-                <li>Digital Illustrations</li>
-                <li>Art Prints &amp; Posters</li>
-                <li>Poetry &amp; Songs</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Lately Into</h3>
-              <ul>
-                <li>Minimalist Layouts</li>
-                <li>Sketching &amp; Mixed Media</li>
-                <li>Quiet Storytelling</li>
-                <li>Coffee &amp; Slow Days</li>
-              </ul>
-            </div>
+        <div class="about-lists">
+          <div>
+            <h3>What I Do</h3>
+            <ul>
+              <li>Digital Illustrations</li>
+              <li>Art Prints &amp; Posters</li>
+              <li>Poetry &amp; Songs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Lately Into</h3>
+            <ul>
+              <li>Minimalist Layouts</li>
+              <li>Sketching &amp; Mixed Media</li>
+              <li>Quiet Storytelling</li>
+              <li>Coffee &amp; Slow Days</li>
+            </ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="featured" class="section" style="padding-top: 16px;">
-    <div class="section-inner glass-panel">
-      <div class="section-header">
-        <h2>Featured In</h2>
-        <span>Where my work has appeared</span>
-      </div>
-      <ul class="featured-list">
-        <!-- Palitan ang pangalan, title, at link ng bawat article -->
-        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-      </ul>
+  <section id="featured" class="section">
+    <div class="section-header">
+      <h2>Featured In</h2>
+      <span>Where my work has appeared</span>
     </div>
+    <ul class="featured-list">
+      <!-- Palitan ang pangalan, title, at link ng bawat article -->
+      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+    </ul>
   </section>
 
   <footer id="connect" class="footer">
