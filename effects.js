@@ -18,6 +18,20 @@ if (!document.querySelector('.bg-ocean-waves, .poem-bg-waves, .about-bg-waves'))
     w.innerHTML = '<div class="bg-wave-band bg-wave-1"></div><div class="bg-wave-band bg-wave-2"></div>';
     document.body.insertBefore(w, document.body.firstChild);
   }
+    /* Walang bounce/hila sa dulo ng page (lahat ng browser, lalo na iOS) */
+  (() => {
+    let startY = 0;
+    addEventListener('touchstart', e => { if (e.touches.length === 1) startY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (e.touches.length !== 1 || !e.cancelable) return;
+      if (e.target.closest && e.target.closest('textarea, select, input')) return;
+      const dy = e.touches[0].clientY - startY;
+      const el = document.scrollingElement || document.documentElement;
+      const atTop = el.scrollTop <= 0;
+      const atBottom = el.scrollTop + innerHeight >= el.scrollHeight - 1;
+      if ((atTop && dy > 0) || (atBottom && dy < 0)) e.preventDefault();
+    }, { passive: false });
+  })();
   addEventListener('pageshow', () => document.documentElement.classList.remove('leaving'));
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
