@@ -1,219 +1,240 @@
-/* Smooth scroll & motion */
-html {
-  scroll-behavior: smooth;
-}
+/* MJ Davis — soft effects. Plain JS lang, walang library. */
+(() => {
+  'use strict';
 
-a,
-button,
-.btn,
-.btn-outline,
-.link-btn,
-nav a,
-.socials a,
-.poem-card,
-.journal-item,
-.card {
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    color 0.25s ease,
-    opacity 0.25s ease,
-    box-shadow 0.3s ease;
-}
+  const TRAIL = true;        // bubbles sa likod ng cursor. Gawing false kung bumabagal
+  const AUTOPLAY_MS = 4800;  // bilis ng pagpapalit ng pictures
 
-.btn:active,
-.btn-outline:active,
-.link-btn:active,
-button:active {
-  transform: scale(0.97);
-}
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-/* Smooth logo click response */
-.logo {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
+  /* ---------- 1. Titles: letra-letra, gradient, sumasayaw sa hover ---------- */
+  const C1 = [40, 95, 128], C2 = [47, 120, 200], C3 = [111, 99, 208];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const colorAt = t => (t < 0.5 ? mix(C1, C2, t * 2) : mix(C2, C3, (t - 0.5) * 2));
 
-.logo.is-clicked .logo-mj {
-  transform: translateY(-3px);
-}
-
-.logo.is-clicked .logo-name {
-  transform: translateY(-5px) rotate(-5deg) scale(1.03);
-}
-
-/* Mobile footer & wave layer fix */
-body {
-  position: relative;
-  overflow-x: hidden;
-}
-
-.bg-ocean-waves,
-.poetry-bg-waves,
-.about-bg-waves,
-.poem-bg-waves,
-.connect-bg-waves {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  transform: translateZ(0);
-}
-
-.navbar {
-  z-index: 30;
-}
-
-main,
-section,
-article,
-.section,
-.poem-container,
-.connect-section,
-.wave-strip {
-  position: relative;
-  z-index: 2;
-}
-
-.footer {
-  position: relative;
-  z-index: 15;
-  width: 100%;
-  clear: both;
-  overflow: hidden;
-  transform: translateZ(0);
-}
-
-@media (max-width: 760px) {
-  .wave-strip {
-    margin-bottom: 36px;
-    height: 72px;
+  function splitHeading(el) {
+    const label = el.textContent.trim().replace(/\s+/g, ' ');
+    let total = 0;
+    const count = n => { if (n.nodeType === 3) total += n.nodeValue.replace(/\s/g, '').length; else n.childNodes.forEach(count); };
+    count(el);
+    let i = 0;
+    const walk = node => {
+      Array.from(node.childNodes).forEach(child => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.nodeValue.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            w.setAttribute('aria-hidden', 'true');
+            Array.from(part).forEach(ch => {
+              const s = document.createElement('span');
+              s.className = 'ch';
+              s.textContent = ch;
+              const t = total > 1 ? i / (total - 1) : 0;
+              s.style.setProperty('--i', i);
+              s.style.color = 'rgb(' + colorAt(t).join(',') + ')';
+              i++;
+              w.appendChild(s);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    el.setAttribute('aria-label', label);
+    el.classList.add('split');
+    return total;
   }
 
-  .footer {
-    padding: 52px 6% 36px;
+  $$('.hero h1, .section-header h2, .poem-header h1, .card h3, .poem-card h3').forEach(el => {
+    const total = splitHeading(el);
+    if (el.matches('.hero h1') && !reduce) {
+      el.classList.add('intro');
+      setTimeout(() => el.classList.remove('intro'), total * 30 + 1400);
+    }
+  });
+
+  /* ---------- 2. Reveal habang nagsa-scroll ---------- */
+  const revealSel = [
+    '.hero > :not(h1)', '.section-header', '.about-grid > *', '.about-lists > div',
+    '.poem-card', '.card', '.featured-item', '.journal-item',
+    '.poem-header', '.poem-centered p', '.footer > *'
+  ].join(',');
+  const revealEls = $$(revealSel);
+  revealEls.forEach((el, k) => {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', (k % 4) * 0.09 + 's');
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
   }
-}
 
-/* Cross-browser bubbles */
-.bubble-layer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 25;
-  overflow: hidden;
-}
+  /* ---------- 3. Lightbox (pop-up na may close button) ---------- */
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Image viewer');
+  lb.innerHTML =
+    '<div class="lb-backdrop"></div>' +
+    '<figure class="lb-figure"><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+    '<button type="button" class="lb-nav lb-prev" aria-label="Previous">&lsaquo;</button>' +
+    '<button type="button" class="lb-nav lb-next" aria-label="Next">&rsaquo;</button>';
+  document.body.appendChild(lb);
 
-.compat-bubble {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform, opacity;
-  background: radial-gradient(
-    circle at 30% 28%,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(156, 203, 240, 0.45) 55%,
-    rgba(47, 111, 148, 0.16) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 2px 5px rgba(255, 255, 255, 0.9),
-    0 6px 14px rgba(31, 74, 102, 0.12);
-  animation: bubbleRise var(--dur, 1050ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('figcaption');
+  const lbClose = lb.querySelector('.lb-close');
+  const lbPrev = lb.querySelector('.lb-prev');
+  const lbNext = lb.querySelector('.lb-next');
+  let lbList = [], lbIndex = 0, lastFocus = null;
 
-@keyframes bubbleRise {
-  0% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.45);
+  function lbShow(n) {
+    lbIndex = (n + lbList.length) % lbList.length;
+    lbImg.src = lbList[lbIndex].src;
+    lbImg.alt = lbList[lbIndex].alt;
+    lbCap.textContent = lbList[lbIndex].alt;
   }
-  65% {
-    opacity: 0.72;
+  function lbOpen(box) {
+    const imgs = $$('img', box);
+    lbList = imgs.map(im => ({ src: im.currentSrc || im.src, alt: im.alt || '' }));
+    lastFocus = document.activeElement;
+    lbPrev.hidden = lbNext.hidden = lbList.length < 2;
+    lbShow(Math.max(0, imgs.findIndex(im => im.classList.contains('on'))));
+    lb.hidden = false;
+    document.body.classList.add('lb-lock');
+    requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('open')));
+    lbClose.focus({ preventScroll: true });
   }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -46px)) scale(1.15);
+  function lbHide() {
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-lock');
+    setTimeout(() => {
+      lb.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }, 380);
   }
-}
+  lbClose.addEventListener('click', lbHide);
+  lb.querySelector('.lb-backdrop').addEventListener('click', lbHide);
+  lbPrev.addEventListener('click', () => lbShow(lbIndex - 1));
+  lbNext.addEventListener('click', () => lbShow(lbIndex + 1));
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lbHide();
+    else if (e.key === 'ArrowLeft' && lbList.length > 1) lbShow(lbIndex - 1);
+    else if (e.key === 'ArrowRight' && lbList.length > 1) lbShow(lbIndex + 1);
+    else if (e.key === 'Tab') {
+      const f = [lbClose, lbPrev, lbNext].filter(b => !b.hidden);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
-/* Artwork watermark & protection */
-.protected-artwork {
-  position: relative;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
+  /* ---------- 4. Pictures: fade hover + auto-shift + click para mag-pop-up ---------- */
+  $$('.about-photo, .img-box').forEach(box => {
+    const first = box.querySelector('img');
+    if (!first) return;
+    box.classList.add('zoomable');
+    box.tabIndex = 0;
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', 'View larger: ' + (first.alt || 'image'));
 
-.protected-artwork img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
+    const extra = (box.dataset.images || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (extra.length) {
+      box.classList.add('has-slides');
+      first.classList.add('slide', 'on');
+      extra.forEach((src, k) => {
+        const im = document.createElement('img');
+        im.className = 'slide';
+        im.src = src;
+        im.alt = (first.alt || '') + ' (' + (k + 2) + ')';
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        box.appendChild(im);
+      });
+      const slides = $$('img.slide', box);
+      let cur = 0;
+      if (!reduce) {
+        setInterval(() => {
+          if (document.hidden || box.matches(':hover') || !lb.hidden) return;
+          slides[cur].classList.remove('on');
+          cur = (cur + 1) % slides.length;
+          slides[cur].classList.add('on');
+        }, AUTOPLAY_MS + Math.random() * 1200);
+      }
+    }
+    box.addEventListener('click', () => lbOpen(box));
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(box); }
+    });
+  });
 
-.protected-artwork::after {
-  content: "MJ DAVIS · © 2026";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.54);
-  text-shadow: 0 1px 6px rgba(31, 74, 102, 0.45);
-  background: repeating-linear-gradient(
-    -28deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 24px,
-    rgba(31, 74, 102, 0.03) 24px,
-    rgba(31, 74, 102, 0.03) 48px
-  );
-  transform: rotate(-18deg) scale(1.15);
-  pointer-events: none;
-  z-index: 3;
-}
+  /* ---------- 5. Custom cursor (desktop lang) ---------- */
+  if (fine && !reduce) {
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.innerHTML = '<i></i><b></b>';
+    const label = ring.querySelector('b');
+    document.body.append(dot, ring);
 
-.artwork-watermark-tag {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 4;
-  pointer-events: none;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(246, 235, 211, 0.88);
-  background: rgba(31, 74, 102, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, last = 0, bubbles = 0;
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+    function trail(e) {
+      if (!TRAIL) return;
+      const now = performance.now();
+      if (now - last < 85 || bubbles > 14) return;
+      last = now;
+      bubbles++;
+      const b = document.createElement('span');
+      const s = 6 + Math.random() * 10;
+      b.className = 'bubble';
+      b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX + Math.random() * 16 - 8) +
+        'px;top:' + (e.clientY + Math.random() * 10) + 'px;--dx:' + (Math.random() * 30 - 15) + 'px';
+      document.body.appendChild(b);
+      b.addEventListener('animationend', () => { b.remove(); bubbles--; });
+    }
+
+    addEventListener('mousemove', e => {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+      root.classList.add('cursor-on');
+      trail(e);
+    }, { passive: true });
+    (function loop() {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+
+    document.addEventListener('mouseover', e => {
+      const t = e.target.closest && e.target.closest('.zoomable,a,button,[role="button"]');
+      const isView = !!(t && t.classList.contains('zoomable'));
+      ring.classList.toggle('hover', !!t);
+      ring.classList.toggle('view', isView);
+      label.textContent = isView ? 'view' : '';
+    });
+    document.addEventListener('mousedown', () => ring.classList.add('down'));
+    document.addEventListener('mouseup', () => ring.classList.remove('down'));
+    document.documentElement.addEventListener('mouseleave', () => root.classList.remove('cursor-on'));
   }
-  .compat-bubble,
-  .bg-wave-layer,
-  .bg-wave-band,
-  .wave-layer,
-  .logo-mj,
-  .logo-name {
-    animation: none !important;
-  }
-}
+})();
