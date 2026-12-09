@@ -83,7 +83,7 @@
       background-color: rgba(246, 235, 211, 0.72);
       backdrop-filter: blur(14px) saturate(135%);
       -webkit-backdrop-filter: blur(14px) saturate(135%);
-      z-index: 10;
+      z-index: 30;
     }
 
     .logo {
@@ -214,6 +214,7 @@
       text-align: center;
       padding: 70px 8% 40px;
       border-top: 1px solid #E3D5B5;
+      z-index: 15;
     }
 
     .footer-note {
@@ -245,7 +246,6 @@
       color: #24506E;
     }
 
-    /* ===== Sea & Sky theme ===== */
     :root {
       --sand: #F6EBD3;
       --sea: #2F6F94;
@@ -258,7 +258,6 @@
     }
     body { font-family: 'Poppins', sans-serif; font-weight: 300; color: var(--ink); }
 
-    /* Headings: serif with italic accents */
     h1, h2, h3, .logo, .card h3, .about-lists h3, .journal-item h3, .poem-card h3,
     .section-header h2 { font-weight: 400; }
     .section-header h2 {
@@ -270,11 +269,9 @@
     }
     .card h3, .about-lists h3, .journal-item h3, .poem-card h3 { font-family: 'Instrument Serif', serif; color: var(--sea); font-size: 1.6rem; }
 
-    /* Nav: small spaced caps */
     nav a { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
     .date, .poem-date, .poem-tag { font-weight: 500; }
 
-    /* Logo: spaced caps + script + wave animation */
     .logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
     .logo-mj {
       font-family: 'Instrument Serif', serif;
@@ -310,14 +307,11 @@
       70% { transform: translateY(1.5px) rotate(1.5deg); }
     }
 
-    /* Buttons & links */
     .link-btn { border-bottom-color: var(--sea-deep); color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; display: inline-block; }
 
-    /* About: smaller arch photo */
     .about-grid { grid-template-columns: minmax(0, 260px) 1fr; gap: 56px; align-items: center; }
     .about-photo { width: 100%; max-width: 260px; background-color: var(--lavender); border-radius: 999px 999px 12px 12px; border: none; }
 
-    /* Featured in */
     .featured-list { list-style: none; max-width: 860px; }
     .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(31, 74, 102, 0.22); text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
     .featured-item a:hover { padding-left: 12px; }
@@ -325,7 +319,6 @@
     .featured-title { font-size: 0.95rem; }
     .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
 
-    /* Footer */
     .footer { background-color: rgba(40, 95, 128, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: none; }
     .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
     .footer-note { color: #DCEBF7; }
@@ -333,7 +326,6 @@
     .copyright { color: #B8D4E4; }
     a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
 
-    /* Phones */
     @media (max-width: 760px) {
       .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
       nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
@@ -377,9 +369,8 @@
         <span>Nice to meet you here</span>
       </div>
       <div class="about-grid">
-        <!-- Para sa nagpapalit-palit na pictures: ilagay ang iba pang file sa data-images, hal. data-images="pic2.jpeg,pic3.jpeg" -->
         <div class="about-photo" data-images="">
-          <img src="meintheyellow.jpeg" alt="MJ portrait">
+          <img src="meintheyellow.jpeg" alt="MJ portrait" loading="lazy" decoding="async" draggable="false">
         </div>
         <div class="about-story">
           <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
@@ -417,7 +408,6 @@
         <span>Where my work has appeared</span>
       </div>
       <ul class="featured-list">
-        <!-- Palitan ang pangalan, title, at link ng bawat article -->
         <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
         <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
         <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
