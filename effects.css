@@ -337,6 +337,9 @@ html {
 @supports (height: 100lvh) { .bg-ocean-waves { height: 100lvh; bottom: auto; } }
 html:not(.page-home) .bg-ocean-waves { display: none; }                   /* waves sa home lang. Burahin ang linyang ito para ibalik sa lahat */
 
+/* ---------- Tula pages: tama ang lapad at nasa gitna ---------- */
+.poem-container { width: auto; box-sizing: border-box; }
+
 /* ---------- Para sa mga ayaw o hindi kayang may galaw ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
