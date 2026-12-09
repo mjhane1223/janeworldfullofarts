@@ -20,10 +20,56 @@
     }
 
     body {
+      position: relative;
       background-color: #F6EBD3;
       color: #1F4A66;
       font-family: 'Poppins', sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Water Waves in Background */
+    .about-bg-waves {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-wave-band {
+      position: absolute;
+      left: 0;
+      width: 200%;
+      height: 150px;
+      background-repeat: repeat-x;
+      background-size: 50% 100%;
+    }
+
+    .bg-wave-back {
+      bottom: 92px;
+      opacity: 0.45;
+      animation: waveDrift 17s linear infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,62 C230,114 430,12 670,58 C910,104 1050,24 1200,62 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
+    }
+
+    .bg-wave-front {
+      bottom: 54px;
+      opacity: 0.6;
+      animation: waveDrift 11s linear reverse infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,6 480,104 740,56 C960,16 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
+    }
+
+    @keyframes waveDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .navbar,
+    .section,
+    .footer {
+      position: relative;
+      z-index: 2;
     }
 
     .navbar {
@@ -34,8 +80,9 @@
       border-bottom: 1px solid #E3D5B5;
       position: sticky;
       top: 0;
-      background-color: rgba(246, 235, 211, 0.95);
-      backdrop-filter: blur(6px);
+      background-color: rgba(246, 235, 211, 0.72);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
       z-index: 10;
     }
 
@@ -64,7 +111,23 @@
     }
 
     .alt-bg {
-      background-color: #9CCBF0;
+      background-color: rgba(156, 203, 240, 0.45);
+    }
+
+    .glass-box {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(246, 235, 211, 0.22) 100%
+      );
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 36px 4%;
+      box-shadow:
+        0 14px 32px rgba(31, 74, 102, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
 
     .section-header {
@@ -120,7 +183,7 @@
       gap: 24px;
       margin-top: 28px;
       padding-top: 24px;
-      border-top: 1px solid #E3D5B5;
+      border-top: 1px solid rgba(31, 74, 102, 0.2);
     }
 
     .about-lists h3 {
@@ -256,14 +319,14 @@
 
     /* Featured in */
     .featured-list { list-style: none; max-width: 860px; }
-    .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #E3D5B5; text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
+    .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(31, 74, 102, 0.22); text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
     .featured-item a:hover { padding-left: 12px; }
     .featured-pub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; color: var(--sea); }
     .featured-title { font-size: 0.95rem; }
     .featured-go { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sea-deep); }
 
     /* Footer */
-    .footer { background-color: var(--sea-deep); border-top: none; }
+    .footer { background-color: rgba(40, 95, 128, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: none; }
     .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
     .footer-note { color: #DCEBF7; }
     .socials a { color: var(--sand); }
@@ -275,6 +338,7 @@
       .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
       nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
       nav a { margin-left: 0; }
+      .glass-box { padding: 24px 20px; border-radius: 18px; }
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
       .about-photo { max-width: 220px; margin: 0 auto; }
       .featured-item a { grid-template-columns: 1fr; gap: 4px; }
@@ -285,6 +349,11 @@
   <script src="effects.js" defer></script>
 </head>
 <body>
+
+  <div class="about-bg-waves" aria-hidden="true">
+    <div class="bg-wave-band bg-wave-back"></div>
+    <div class="bg-wave-band bg-wave-front"></div>
+  </div>
 
   <header class="navbar">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
@@ -299,40 +368,42 @@
   </header>
 
   <section id="about" class="section alt-bg">
-    <div style="margin-bottom: 28px;">
-      <a href="index.html" class="link-btn">← Back to Home</a>
-    </div>
-    <div class="section-header">
-      <h2>About Me</h2>
-      <span>Nice to meet you here</span>
-    </div>
-    <div class="about-grid">
-      <!-- Para sa nagpapalit-palit na pictures: ilagay ang iba pang file sa data-images, hal. data-images="pic2.jpeg,pic3.jpeg" -->
-      <div class="about-photo" data-images="">
-        <img src="meintheyellow.jpeg" alt="MJ portrait">
+    <div class="glass-box">
+      <div style="margin-bottom: 28px;">
+        <a href="index.html" class="link-btn">← Back to Home</a>
       </div>
-      <div class="about-story">
-        <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
-        <p>By background I'm in IT, and on the side I love sketching, making illustrations, writing poetry, and building small creative projects whenever inspiration hits.</p>
-        <p>When I'm not at my screen, you'll probably find me enjoying reading books, hunting for cozy aesthetics, or working on personal art pieces.</p>
+      <div class="section-header">
+        <h2>About Me</h2>
+        <span>Nice to meet you here</span>
+      </div>
+      <div class="about-grid">
+        <!-- Para sa nagpapalit-palit na pictures: ilagay ang iba pang file sa data-images, hal. data-images="pic2.jpeg,pic3.jpeg" -->
+        <div class="about-photo" data-images="">
+          <img src="meintheyellow.jpeg" alt="MJ portrait">
+        </div>
+        <div class="about-story">
+          <p>If you're reading this, welcome to my quiet little corner on the internet. I'm MJ, someone who loves mixing everyday life, visual art, poetry, and slow creative experiments.</p>
+          <p>By background I'm in IT, and on the side I love sketching, making illustrations, writing poetry, and building small creative projects whenever inspiration hits.</p>
+          <p>When I'm not at my screen, you'll probably find me enjoying reading books, hunting for cozy aesthetics, or working on personal art pieces.</p>
 
-        <div class="about-lists">
-          <div>
-            <h3>What I Do</h3>
-            <ul>
-              <li>Digital Illustrations</li>
-              <li>Art Prints &amp; Posters</li>
-              <li>Poetry &amp; Songs</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Lately Into</h3>
-            <ul>
-              <li>Minimalist Layouts</li>
-              <li>Sketching &amp; Mixed Media</li>
-              <li>Quiet Storytelling</li>
-              <li>Coffee &amp; Slow Days</li>
-            </ul>
+          <div class="about-lists">
+            <div>
+              <h3>What I Do</h3>
+              <ul>
+                <li>Digital Illustrations</li>
+                <li>Art Prints &amp; Posters</li>
+                <li>Poetry &amp; Songs</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lately Into</h3>
+              <ul>
+                <li>Minimalist Layouts</li>
+                <li>Sketching &amp; Mixed Media</li>
+                <li>Quiet Storytelling</li>
+                <li>Coffee &amp; Slow Days</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -340,16 +411,18 @@
   </section>
 
   <section id="featured" class="section">
-    <div class="section-header">
-      <h2>Featured In</h2>
-      <span>Where my work has appeared</span>
+    <div class="glass-box">
+      <div class="section-header">
+        <h2>Featured In</h2>
+        <span>Where my work has appeared</span>
+      </div>
+      <ul class="featured-list">
+        <!-- Palitan ang pangalan, title, at link ng bawat article -->
+        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+        <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
+      </ul>
     </div>
-    <ul class="featured-list">
-      <!-- Palitan ang pangalan, title, at link ng bawat article -->
-      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-      <li class="featured-item"><a href="#" target="_blank" rel="noopener noreferrer"><span class="featured-pub">Publication name</span><span class="featured-title">Title of the article I was featured in</span><span class="featured-go">Read ↗</span></a></li>
-    </ul>
   </section>
 
   <footer id="connect" class="footer">
