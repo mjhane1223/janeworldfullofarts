@@ -1,0 +1,250 @@
+/* =========================================================
+   MJ Davis — soft, glassy, animated layer
+   Naka-link ito sa lahat ng pages (pagkatapos ng sariling <style>)
+   ========================================================= */
+
+/* ---------- Ambient gradient sa likod ng buong site ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(184, 180, 240, 0.55), transparent 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(156, 203, 240, 0.60), transparent 70%),
+    radial-gradient(40% 35% at 75% 85%, rgba(243, 198, 221, 0.50), transparent 70%),
+    radial-gradient(35% 30% at 20% 80%, rgba(255, 227, 200, 0.60), transparent 70%);
+  animation: ambient 28s ease-in-out infinite alternate;
+}
+@keyframes ambient { to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+
+/* ---------- Softer na text ---------- */
+p, li { line-height: 1.8; letter-spacing: 0.01em; }
+
+/* ---------- Glass navbar ---------- */
+.navbar {
+  background: rgba(246, 235, 211, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+nav a { position: relative; }
+nav a:hover { opacity: 1; }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1px;
+  background: linear-gradient(90deg, #2F78C8, #B8B4F0);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+
+/* ---------- Gradient sections ---------- */
+.alt-bg { background: linear-gradient(150deg, #A8D2F2 0%, #C3C8F4 55%, #E4CFF0 100%); }
+.footer { background: linear-gradient(160deg, #285F80 0%, #2F6F94 60%, #4B5FA8 100%); }
+
+/* ---------- Glass buttons ---------- */
+.hero-actions { flex-wrap: wrap; }
+.btn, .btn-outline {
+  position: relative;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.btn {
+  background: linear-gradient(135deg, rgba(40, 95, 128, 0.92), rgba(47, 111, 148, 0.74));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(40, 95, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-outline {
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--sea-deep);
+  box-shadow: 0 8px 24px rgba(40, 95, 128, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn:hover, .btn-outline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(40, 95, 128, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn:hover { background: linear-gradient(135deg, rgba(40, 95, 128, 0.95), rgba(111, 99, 208, 0.80)); color: #fff; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.55); color: var(--sea-deep); }
+.btn::after, .btn-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.btn:hover::after, .btn-outline:hover::after { transform: translateX(120%); }
+@media (max-width: 480px) { .btn, .btn-outline { padding: 12px 20px; letter-spacing: 0.12em; } }
+
+.link-btn { transition: letter-spacing 0.35s ease, color 0.3s ease; }
+.link-btn:hover { letter-spacing: 0.2em; color: #6F63D0; }
+
+/* ---------- Glass cards ---------- */
+.poem-card, .about-story {
+  background: rgba(255, 255, 255, 0.38);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px rgba(40, 95, 128, 0.10);
+}
+.about-story { padding: clamp(20px, 4vw, 36px); border-radius: 22px; }
+.poem-card, .card { transition: translate 0.4s ease, box-shadow 0.4s ease; }
+.poem-card:hover { translate: 0 -6px; box-shadow: 0 18px 44px rgba(40, 95, 128, 0.18); }
+.card:hover { translate: 0 -6px; }
+.poem-excerpt { transition: transform 0.5s ease, color 0.4s ease; }
+.poem-card:hover .poem-excerpt { transform: translateX(8px); color: #6F63D0; }
+
+/* ---------- Letter-by-letter titles ---------- */
+.split .w { display: inline-block; white-space: nowrap; }
+.split .ch { display: inline-block; }
+/* para hindi masira ng ibang "span" rules ng page ang laki ng letra */
+.split .w, .split .ch { font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+.js .hero h1:not(.split) { opacity: 0; }
+.intro .ch { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 30ms + 150ms); }
+.split:hover .ch,
+.card:hover h3.split .ch,
+.poem-card:hover h3.split .ch {
+  animation: wave 0.9s ease both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35%      { transform: translateY(-0.22em) rotate(-5deg); }
+  65%      { transform: translateY(0.05em) rotate(2deg); }
+}
+
+/* ---------- Reveal habang nagsa-scroll ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s ease var(--d, 0s), transform 0.9s ease var(--d, 0s), translate 0.4s ease, box-shadow 0.4s ease;
+}
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Pictures: faded hover, slideshow, pop-up ---------- */
+.zoomable { position: relative; overflow: hidden; cursor: zoom-in; }
+.zoomable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(184, 180, 240, 0.40));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.zoomable:hover::after, .zoomable:focus-visible::after { opacity: 1; }
+.zoomable img { transition: transform 0.9s ease, opacity 1.2s ease; }
+.zoomable:hover img { transform: scale(1.05); }
+.zoomable.has-slides img.slide { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.zoomable.has-slides img.slide.on { opacity: 1; }
+
+.lb { position: fixed; inset: 0; z-index: 9990; display: grid; place-items: center; padding: 4vh 4vw; }
+.lb[hidden], .lb-nav[hidden] { display: none; }
+.lb-backdrop {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(40, 95, 128, 0.55), rgba(111, 99, 208, 0.45));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.lb-figure {
+  position: relative;
+  margin: 0;
+  padding: 10px;
+  max-width: 92vw;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(20, 40, 80, 0.35);
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+.lb-figure img { display: block; max-width: calc(92vw - 20px); max-height: 76vh; border-radius: 10px; object-fit: contain; }
+.lb-figure figcaption { padding: 10px 6px 2px; text-align: center; font-size: 0.78rem; letter-spacing: 0.08em; color: #fff; }
+.lb.open .lb-backdrop { opacity: 1; }
+.lb.open .lb-figure { opacity: 1; transform: none; }
+.lb button {
+  position: absolute;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.30);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font: 300 1.7rem/1 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.lb button:hover { background: rgba(255, 255, 255, 0.55); }
+.lb-close { top: max(16px, env(safe-area-inset-top)); right: 16px; }
+.lb-close:hover { transform: rotate(90deg); }
+.lb-prev { left: 14px; top: 50%; margin-top: -22px; }
+.lb-next { right: 14px; top: 50%; margin-top: -22px; }
+body.lb-lock { overflow: hidden; }
+
+/* ---------- Custom cursor (desktop lang) ---------- */
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 10001; opacity: 0; transition: opacity 0.3s ease; }
+html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
+html.cursor-on, html.cursor-on * { cursor: none !important; }
+.cursor-dot { width: 7px; height: 7px; border-radius: 50%; background: #285F80; }
+.cursor-ring { width: 38px; height: 38px; display: grid; place-items: center; }
+.cursor-ring i {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(47, 111, 148, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(184, 180, 240, 0.18));
+  transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1), background 0.3s ease, border-color 0.3s ease;
+}
+.cursor-ring b {
+  position: relative;
+  font: 500 0.55rem/1 'Poppins', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #285F80;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.cursor-ring.hover i { transform: scale(1.5); border-color: rgba(111, 99, 208, 0.7); background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), rgba(184, 180, 240, 0.45)); }
+.cursor-ring.view i { transform: scale(2.1); }
+.cursor-ring.view b { opacity: 1; }
+.cursor-ring.down i { transform: scale(0.8); }
+.bubble {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(184, 180, 240, 0.35));
+  box-shadow: 0 0 8px rgba(156, 203, 240, 0.6);
+  animation: bubble 1.4s ease-out forwards;
+}
+@keyframes bubble {
+  from { opacity: 0.9; transform: translate(0, 0) scale(0.6); }
+  to   { opacity: 0;   transform: translate(var(--dx, 0), -46px) scale(1.2); }
+}
+
+/* ---------- Para sa mga ayaw o hindi kayang may galaw ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .js .hero h1:not(.split) { opacity: 1; }
+}
