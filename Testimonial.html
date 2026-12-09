@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kind Words | MJ Davis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sand: #F6EBD3;
+      --sea: #2F6F94;
+      --sea-deep: #285F80;
+      --ink: #1F4A66;
+      --sky: #9CCBF0;
+      --lavender: #B8B4F0;
+      --blush: #F3C6DD;
+      --peach: #FFE3C8;
+      --glass-card: rgba(246, 235, 211, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.82);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 227, 200, 0.65), transparent 42%),
+        radial-gradient(circle at 85% 30%, rgba(156, 203, 240, 0.55), transparent 45%),
+        linear-gradient(180deg, #F6EBD3 0%, #E7F0F6 54%, #C5E0F2 100%);
+      color: var(--ink);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .navbar, .section, .footer { position: relative; z-index: 2; }
+
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 8%;
+      border-bottom: 1px solid rgba(31, 74, 102, 0.12);
+      position: sticky; top: 0;
+      background-color: rgba(246, 235, 211, 0.72);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      z-index: 30;
+    }
+    nav a {
+      text-decoration: none; color: var(--ink); margin-left: 24px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
+    .logo-mj { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; display: inline-block; animation: mjBob 4.5s ease-in-out infinite; }
+    .logo-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 2.65rem; font-weight: 400; margin-left: -0.15em; display: inline-block; transform-origin: left center; animation: davisWave 4.5s ease-in-out infinite; transition: transform 0.35s ease; }
+    .logo:hover .logo-name { animation-play-state: paused; transform: translateY(-4px) rotate(-4deg); }
+    @keyframes mjBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes davisWave { 0%, 100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-3.5px) rotate(-3deg); } 70% { transform: translateY(1.5px) rotate(1.5deg); } }
+
+    .section { max-width: 1020px; margin: 0 auto; padding: 64px 8% 88px; }
+    .link-btn {
+      display: inline-block; text-decoration: none; color: var(--sea-deep);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      border-bottom: 1px solid var(--sea-deep); padding-bottom: 2px;
+    }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 36px; flex-wrap: wrap; gap: 10px; }
+    .section-header h1 { font-family: 'Instrument Serif', serif; font-size: 2.75rem; font-weight: 400; color: var(--sea); line-height: 1.1; }
+    .section-header span { font-size: 0.85rem; color: var(--ink); }
+
+    /* Kind Words wall */
+    .wall { column-width: 270px; column-gap: 22px; }
+    .quote {
+      break-inside: avoid;
+      margin: 0 0 22px;
+      padding: 26px 24px 22px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(31, 74, 102, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+    .quote::before { content: "\201C"; display: block; font-family: 'Instrument Serif', serif; font-size: 3rem; line-height: 0.6; color: var(--lavender); margin-bottom: 8px; }
+    .quote p { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--sea); overflow-wrap: anywhere; }
+    .quote footer { margin-top: 16px; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+    .quote footer span { opacity: 0.7; }
+    .sample-tag { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: var(--peach); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+    .empty { padding: 36px 26px; text-align: center; border-radius: 22px; background: var(--glass-card); border: 1px solid var(--glass-border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .empty p { font-family: 'Instrument Serif', serif; font-size: 1.4rem; color: var(--sea); }
+
+    .cta { margin-top: 36px; text-align: center; }
+    .cta a {
+      display: inline-block; text-decoration: none; color: #fff; padding: 14px 30px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(40, 95, 128, 0.92), rgba(47, 111, 148, 0.74));
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 24px rgba(40, 95, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .cta a:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(40, 95, 128, 0.28); }
+    .cta a:active { transform: scale(0.97); }
+
+    .footer { text-align: center; padding: 64px 8% 40px; background-color: var(--sea-deep); z-index: 15; }
+    .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
+    .footer-note { font-size: 0.9rem; color: #DCEBF7; margin: 12px 0 24px; }
+    .socials { display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .socials a { text-decoration: none; color: var(--sand); font-size: 0.88rem; letter-spacing: 1px; }
+    .copyright { font-size: 0.78rem; color: #B8D4E4; }
+    a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .navbar { flex-direction: column; gap: 12px; padding: 18px 6%; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+      nav a { margin-left: 0; }
+      .section { padding: 44px 5% 72px; }
+    }
+  </style>
+  <link rel="stylesheet" href="effects.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="effects.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
+    <nav>
+      <a href="AboutMe.html">About</a>
+      <a href="Lifestyle.html">Lifestyle</a>
+      <a href="Poetry.html">Poetry</a>
+      <a href="Artwork.html">Artworks</a>
+      <a href="Shop.html">Shop</a>
+      <a href="Connect.html">Connect</a>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div><a href="index.html" class="link-btn">← Back to Home</a></div>
+
+    <div class="section-header">
+      <h1>Kind Words</h1>
+      <span>Messages from people who stopped by my corner</span>
+    </div>
+
+    <div class="wall" id="wall"></div>
+
+    <div class="cta"><a href="Connect.html">Leave your own message</a></div>
+  </section>
+
+  <footer id="connect" class="footer">
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
+    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="#" target="_blank" rel="noopener noreferrer">Gumroad</a>
+    </div>
+    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
+  </footer>
+
+  <script src="testimonials.js"></script>
+  <script>
+    /* Gumagamit ng textContent lang (hindi innerHTML), kaya ligtas kahit anong i-paste mo. */
+    (function () {
+      var wall = document.getElementById('wall');
+      var preview = location.hash === '#preview';   // buksan ang Testimonials.html#preview para makita ang itsura
+      var SAMPLES = [
+        { name: 'Sample', text: 'This is how a message from a visitor will look here.', date: 'Dec 2026' },
+        { name: 'Sample', text: 'Longer messages stay inside their own soft card and wrap nicely, so a few lines of kind words look just right.', date: 'Dec 2026' },
+        { name: 'Sample', text: 'Short and sweet.', date: 'Dec 2026' }
+      ];
+      var list = (typeof TESTIMONIALS !== 'undefined' ? TESTIMONIALS : []).slice();
+      if (preview) list = list.concat(SAMPLES);
+
+      if (!list.length) {
+        var e = document.createElement('div');
+        e.className = 'empty';
+        var p = document.createElement('p');
+        p.textContent = 'Kind words will appear here soon.';
+        e.appendChild(p);
+        wall.appendChild(e);
+        return;
+      }
+      list.forEach(function (t) {
+        var q = document.createElement('blockquote');
+        q.className = 'quote';
+        if (t.name === 'Sample') {
+          var tag = document.createElement('span');
+          tag.className = 'sample-tag';
+          tag.textContent = 'Sample';
+          q.appendChild(tag);
+        }
+        var p = document.createElement('p');
+        p.textContent = t.text;
+        var f = document.createElement('footer');
+        f.textContent = t.name + ' ';
+        if (t.date) { var s = document.createElement('span'); s.textContent = '· ' + t.date; f.appendChild(s); }
+        q.appendChild(p);
+        q.appendChild(f);
+        wall.appendChild(q);
+      });
+    })();
+  </script>
+</body>
+</html>
