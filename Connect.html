@@ -486,7 +486,6 @@
   <link rel="stylesheet" href="effects.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
-  <script src="music.js" defer></script>
 </head>
 <body>
 
@@ -563,6 +562,46 @@
         </form>
       </div>
     </div>
+
+    <div class="connect-card" id="message" style="margin-top:28px;">
+      <div class="connect-form-panel" style="grid-column:1 / -1;">
+        <h2>Send me a message</h2>
+        <p class="connect-hint">Kahit hello lang, o tanong tungkol sa artworks. Binabasa ko lahat.</p>
+        <form id="message-form" class="msg-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="msg-name">Name</label>
+              <input id="msg-name" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field-group">
+              <label for="msg-email">Email Address</label>
+              <input id="msg-email" name="email" type="email" placeholder="Where can I reply?" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="msg-text">Message</label>
+            <textarea id="msg-text" name="message" placeholder="Write your message here" required></textarea>
+          </div>
+          <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">Send Message</button>
+          <p id="msg-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var f = document.getElementById('message-form'), s = document.getElementById('msg-status');
+        if (!f) return;
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (f.action.indexOf('YOUR_FORM_ID') > -1) { s.textContent = 'Hindi pa naka-connect ang form. Ilagay muna ang Formspree ID.'; return; }
+          s.textContent = 'Sending...';
+          fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw 0; f.reset(); s.textContent = 'Salamat! Natanggap ko na ang message mo.'; })
+            .catch(function () { s.textContent = 'Hindi na-send. Subukan ulit mamaya.'; });
+        });
+      })();
+    </script>
   </section>
 
   <footer class="footer">
