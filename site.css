@@ -355,6 +355,9 @@ body.modal-lock { overflow: hidden; }
 .diary .soon { font-family: 'Poppins', sans-serif; font-size: 0.85rem; opacity: 0.8; }
 .diary .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .diary .related { margin-top: 20px; }
+.diary .diary-img { margin: 1.4em 0; }
+.diary .diary-img img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 30px rgba(31, 74, 102, 0.15); }
+.diary .diary-img figcaption { margin-top: 8px; text-align: center; font: 300 0.8rem/1.5 'Poppins', sans-serif; opacity: 0.8; }
 
 /* ---------- Footer: isa lang, pareho sa lahat ng page, nasa ilalim ---------- */
 .footer {
