@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | MJ Davis</title>
+  <meta name="description" content="Digital art prints by MJ Davis. Download instantly and print at home.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -10,10 +12,14 @@
   <link rel="stylesheet" href="effects.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
-  <title>Shop | MJ Davis</title>
-  <meta name="description" content="Digital art prints by MJ Davis. Download instantly and print at home.">
 </head>
 <body>
+
+  <div class="bg-ocean-waves" aria-hidden="true">
+    <div class="bg-wave-band bg-wave-1"></div>
+    <div class="bg-wave-band bg-wave-2"></div>
+    <div class="bg-wave-band bg-wave-3"></div>
+  </div>
 
   <header class="navbar">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
@@ -28,8 +34,8 @@
     </nav>
   </header>
 
-  <section id="shop" class="section">
-    <div><a href="index.html" class="link-btn">← Back to Home</a></div>
+<section id="shop" class="section">
+    <div class="back-row"><a href="index.html" class="link-btn">← Back to Home</a></div>
 
     <div class="section-header">
       <h1>Shop</h1>
@@ -59,17 +65,18 @@
     </div>
   </section>
 
-  <footer id="connect" class="footer">
+  <footer class="footer" id="site-footer">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
     <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
     <div class="socials">
       <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
       <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
-      <a href="#" target="_blank" rel="noopener noreferrer">Gumroad</a><!-- PALITAN ang # ng Gumroad link mo -->
+      <a href="https://4621322690747.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
     </div>
     <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
   </footer>
+
 
   <script src="site.js"></script>
   <script src="artworks.js"></script>
@@ -104,9 +111,8 @@
 
       function build(a) {
         const img = el('img', { src: a.image, alt: a.title, loading: 'lazy', decoding: 'async', draggable: 'false' });
-        const thumb = el('a', { class: 'art-thumb zoomable protected-artwork', href: 'Artwork.html#' + a.id, 'aria-label': 'See the story behind ' + a.title },
+        const thumb = el('div', { class: 'img-box protected-artwork' },
           img, el('span', { class: 'artwork-watermark-tag', text: 'MJ Davis' }));
-        thumb.addEventListener('contextmenu', e => e.preventDefault());
         const ready = !!(safeUrl(a.gumroad) || safeUrl(a.kofi));
         const btn = el('button', { type: 'button', class: 'btn', disabled: !ready, text: ready ? 'Get this print' : 'Coming soon' });
         btn.addEventListener('click', () => openBuy(a));
@@ -130,5 +136,6 @@
       }
     })();
   </script>
+
 </body>
 </html>
