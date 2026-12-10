@@ -1,6 +1,7 @@
 /* =========================================================
    MJ Davis — soft, glassy, animated layer
-   Naka-link ito sa lahat ng pages (pagkatapos ng sariling <style>)
+   Mga galaw lang ang nandito (letters, reveal, cursor, pop-up).
+   Ang itsura ng boxes/navbar/footer ay nasa site.css.
    ========================================================= */
 
 /* ---------- Ambient gradient sa likod ng buong site ---------- */
@@ -18,17 +19,11 @@ body::before {
   animation: ambient 28s ease-in-out infinite alternate;
 }
 @keyframes ambient { to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+body::before, .bg-wave-band { backface-visibility: hidden; }
 
-/* ---------- Softer na text ---------- */
 p, li { line-height: 1.8; letter-spacing: 0.01em; }
 
-/* ---------- Glass navbar ---------- */
-.navbar {
-  background: rgba(246, 235, 211, 0.55);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-}
+/* ---------- Nav underline ---------- */
 nav a { position: relative; }
 nav a:hover { opacity: 1; }
 nav a::after {
@@ -43,37 +38,9 @@ nav a::after {
 }
 nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
 
-/* ---------- Gradient sections ---------- */
-.alt-bg { background: linear-gradient(150deg, #A8D2F2 0%, #C3C8F4 55%, #E4CFF0 100%); }
-.footer { background: linear-gradient(160deg, #285F80 0%, #2F6F94 60%, #4B5FA8 100%); }
-
-/* ---------- Glass buttons ---------- */
-.hero-actions { flex-wrap: wrap; }
-.btn, .btn-outline {
-  position: relative;
-  overflow: hidden;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-}
-.btn {
-  background: linear-gradient(135deg, rgba(40, 95, 128, 0.92), rgba(47, 111, 148, 0.74));
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(40, 95, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.btn-outline {
-  background: rgba(255, 255, 255, 0.35);
-  color: var(--sea-deep);
-  box-shadow: 0 8px 24px rgba(40, 95, 128, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.btn:hover, .btn-outline:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(40, 95, 128, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-.btn:hover { background: linear-gradient(135deg, rgba(40, 95, 128, 0.95), rgba(111, 99, 208, 0.80)); color: #fff; }
-.btn-outline:hover { background: rgba(255, 255, 255, 0.55); color: var(--sea-deep); }
-.btn::after, .btn-outline::after {
+/* ---------- Glass buttons: kinang kapag hinover ---------- */
+.btn, .btn-outline, .btn-ghost { position: relative; overflow: hidden; }
+.btn::after, .btn-outline::after, .btn-ghost::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -82,40 +49,29 @@ nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
   transition: transform 0.8s ease;
   pointer-events: none;
 }
-.btn:hover::after, .btn-outline:hover::after { transform: translateX(120%); }
-@media (max-width: 480px) { .btn, .btn-outline { padding: 12px 20px; letter-spacing: 0.12em; } }
+.btn:hover::after, .btn-outline:hover::after, .btn-ghost:hover::after { transform: translateX(120%); }
+@media (max-width: 480px) { .btn, .btn-outline, .btn-ghost { padding: 12px 20px; letter-spacing: 0.12em; } }
 
-.link-btn { transition: color 0.3s ease, opacity 0.3s ease, transform 0.35s ease; }
-.link-btn:hover { color: #6F63D0; transform: translateY(-2px); }
-
-/* ---------- Glass cards ---------- */
-.poem-card, .about-story {
-  background: rgba(255, 255, 255, 0.38);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 10px 30px rgba(40, 95, 128, 0.10);
-}
-.about-story { padding: clamp(20px, 4vw, 36px); border-radius: 22px; }
-.poem-card, .card { transition: translate 0.4s ease, box-shadow 0.4s ease; }
-.poem-card:hover { translate: 0 -6px; box-shadow: 0 18px 44px rgba(40, 95, 128, 0.18); }
-.card:hover { translate: 0 -6px; }
-.poem-excerpt { transition: transform 0.5s ease, color 0.4s ease; }
-.poem-card:hover .poem-excerpt { transform: translateX(8px); color: #6F63D0; }
-
-/* ---------- Letter-by-letter titles ---------- */
-.split .w { display: inline-block; white-space: nowrap; }
-.split .ch { display: inline-block; }
+/* ---------- Letter-by-letter: titles AT mga description ---------- */
+.split .w, .ripple .w { display: inline-block; white-space: nowrap; }
+.split .ch, .ripple .ch { display: inline-block; }
 /* para hindi masira ng ibang "span" rules ng page ang laki ng letra */
-.split .w, .split .ch { font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+.split .w, .split .ch, .ripple .w, .ripple .ch { font-size: inherit; font-weight: inherit; font-style: inherit; letter-spacing: inherit; line-height: inherit; }
 .js .hero h1:not(.split) { opacity: 0; }
-.intro .ch { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 30ms + 150ms); }
+.hero-intro .ch { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 30ms + 150ms); }
+
+/* Titles: buong pamagat ang sumasayaw kapag tinapat ang mouse (o ang box nila) */
 .split:hover .ch,
 .card:hover h3.split .ch,
-.poem-card:hover h3.split .ch {
+.poem-card:hover h3.split .ch,
+.journal-item:hover h3.split .ch,
+.about-lists > div:hover h3.split .ch {
   animation: wave 0.9s ease both;
   animation-delay: calc(var(--i) * 35ms);
 }
+/* Descriptions: ang letra na tinapatan (at mga katabi nito) ang tumatalbog, parang alon */
+.ripple .ch.bump { animation: bump 0.75s ease both; animation-delay: calc(var(--k, 0) * 45ms); }
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
   to   { opacity: 1; transform: none; filter: blur(0); }
@@ -125,14 +81,27 @@ nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
   35%      { transform: translateY(-0.22em) rotate(-5deg); }
   65%      { transform: translateY(0.05em) rotate(2deg); }
 }
+@keyframes bump {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40%      { transform: translateY(-0.28em) rotate(-6deg); color: #6F63D0; }
+  70%      { transform: translateY(0.06em) rotate(2deg); }
+}
+
+/* Hover ng buong description: yumuyuko pakanan at nagiging lavender (gaya ng sa Poetry) */
+.poem-card .poem-excerpt { transition: transform 0.5s ease, color 0.4s ease; }
+.poem-card:hover .poem-excerpt { transform: translateX(8px); color: #6F63D0; }
+.about-story p:hover, .about-lists li:hover { transform: translateX(8px); color: #6F63D0; }
+/* Sa pagbabasa ng tula: lumiliwanag ang taludtod na tinatapatan */
+.poem-centered p:hover { color: var(--sea); text-shadow: 0 0 22px rgba(184, 180, 240, 0.95), 0 0 6px rgba(255, 255, 255, 0.9); }
 
 /* ---------- Reveal habang nagsa-scroll ---------- */
 .js .reveal {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 0.9s ease var(--d, 0s), transform 0.9s ease var(--d, 0s), translate 0.4s ease, box-shadow 0.4s ease;
+  transition: opacity 0.9s ease var(--d, 0s), transform 0.9s ease var(--d, 0s), translate 0.4s ease, box-shadow 0.4s ease, background 0.3s ease;
 }
 .js .reveal.in { opacity: 1; transform: none; }
+.js .about-photo.reveal, .js .about-photo.reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Pictures: faded hover, slideshow, pop-up ---------- */
 .zoomable { position: relative; overflow: hidden; cursor: zoom-in; }
@@ -242,38 +211,26 @@ html.cursor-on, html.cursor-on * { cursor: none !important; }
   from { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.6); }
   to   { opacity: 0;    transform: translate3d(var(--dx, 0), -52px, 0) scale(1.25); }
 }
-  to   { opacity: 0;   transform: translate(var(--dx, 0), -46px) scale(1.2); }
-}
 
-/* ---------- POLISH: smooth, scrollbar, watermark, artwork grid ---------- */
-
-/* Smooth scroll (may espasyo para sa sticky navbar) */
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-
-/* Smooth buttons / links: parehong "bagal-sa-dulo" na galaw */
-.btn, .btn-outline, .link-btn, .socials a, nav a, .logo, .card, .poem-card, .zoomable {
+/* ---------- Smooth buttons / links ---------- */
+.btn, .btn-outline, .btn-ghost, .link-btn, .socials a, nav a, .logo, .card, .poem-card, .journal-item, .zoomable {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn:active, .btn-outline:active, .link-btn:active, .socials a:active, .logo:active {
-  transform: scale(0.97);
-  transition-duration: 0.12s;
-}
+.btn:active, .btn-outline:active, .btn-ghost:active, .link-btn:active, .socials a:active, .logo:active { transform: scale(0.97); transition-duration: 0.12s; }
 
-/* Fade sa pagpasok at paglipat ng page (pati sa pag-click ng logo) */
+/* Fade sa pagpasok at paglipat ng page */
 body { animation: pageIn 0.6s ease both; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
 html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
 
-/* Mas magaang scroll: mas maliit na blur at handa ang GPU sa mga gumagalaw */
-.navbar { -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
-.bg-wave-band, body::before { will-change: transform; backface-visibility: hidden; }
+/* Mas magaang scroll sa phone */
 @media (max-width: 760px) {
-  .card, .poem-card, .about-story, .journal-item { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .card, .poem-card, .journal-item, .glass-box, .quote, .connect-card { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 }
 /* Kung walang backdrop-filter ang browser, gawing mas solid ang "glass" */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navbar { background: rgba(246, 235, 211, 0.94) !important; }
-  .card, .poem-card, .about-story, .journal-item, .featured-item a, .poem-centered { background: rgba(246, 235, 211, 0.92) !important; }
+  .card, .poem-card, .journal-item, .glass-box, .glass-hero, .quote, .step, .support, .poem-container, .connect-card { background: rgba(246, 235, 211, 0.92) !important; }
 }
 
 /* Scrollbar na match sa theme */
@@ -285,11 +242,7 @@ html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
   html { scrollbar-color: #9CCBF0 #F6EBD3; scrollbar-width: thin; }
 }
 
-/* Artwork grid: laging balanse, hindi nag-iiwan ng malaking espasyo */
-.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
-.grid > .card { flex: 1 1 240px; max-width: 330px; }
-
-/* Watermark + proteksyon ng artwork */
+/* ---------- Watermark + proteksyon ng artwork ---------- */
 .protected-artwork { position: relative; }
 .protected-artwork img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .protected-artwork::before, .lb-figure.protected::after {
@@ -319,26 +272,6 @@ html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
   pointer-events: none;
   user-select: none;
 }
-
-/* ---------- About (desktop): malaki at nakikita agad ang picture ---------- */
-@media (min-width: 900px) {
-  .about-grid { grid-template-columns: minmax(300px, 400px) 1fr; gap: 64px; align-items: start; }
-  .about-photo { position: sticky; top: 120px; width: 100%; max-width: 400px; margin: 0; }
-}
-.js .about-photo.reveal, .js .about-photo.reveal.in { opacity: 1; transform: none; }  /* hindi na "aakyat" */
-
-/* ---------- Footer / overscroll / waves ---------- */
-html {
-  overflow-x: clip;
-  overscroll-behavior-y: none;
-  background: linear-gradient(180deg, #F6EBD3 0%, #F6EBD3 55%, #285F80 55%, #285F80 100%);
-}
-@supports (min-height: 100svh) { body { min-height: 100svh; } }          /* hindi tumatalon kapag nagbago ang toolbar ng phone */
-@supports (height: 100lvh) { .bg-ocean-waves { height: 100lvh; bottom: auto; } }
-html:not(.page-home) .bg-ocean-waves { display: none; }                   /* waves sa home lang. Burahin ang linyang ito para ibalik sa lahat */
-
-/* ---------- Tula pages: tama ang lapad at nasa gitna ---------- */
-.poem-container { width: auto; box-sizing: border-box; }
 
 /* ---------- Para sa mga ayaw o hindi kayang may galaw ---------- */
 @media (prefers-reduced-motion: reduce) {
