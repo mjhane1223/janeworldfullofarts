@@ -96,3 +96,4 @@
 
   window.MJ = { el, safeUrl, Modal };
 })();
+
