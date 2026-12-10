@@ -45,3 +45,4 @@ const JOURNAL = [
     related: { label: "See the artworks", href: "Artwork.html" }
   }
 ];
+
