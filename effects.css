@@ -287,7 +287,7 @@ html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
 
 /* Artwork grid: laging balanse, hindi nag-iiwan ng malaking espasyo */
 .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
-.grid > .card { flex: 1 1 260px; max-width: 330px; }
+.grid > .card { flex: 1 1 240px; max-width: 330px; }
 
 /* Watermark + proteksyon ng artwork */
 .protected-artwork { position: relative; }
