@@ -1,440 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Artworks & Print Shop | MJ Davis</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+/* =====================================================================
+   artworks.js — listahan ng artworks mo. Ito ang nagpapagana ng
+   Artworks page AT Shop page (iisang listahan, hindi na dalawang beses mag-type).
 
-  <style>
-    :root {
-      --sand: #F6EBD3;
-      --sea: #2F6F94;
-      --sea-deep: #285F80;
-      --ink: #1F4A66;
-      --sky: #9CCBF0;
-      --lavender: #B8B4F0;
-      --blush: #F3C6DD;
-      --peach: #FFE3C8;
-      --glass-card: rgba(246, 235, 211, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.82);
-    }
+   Para magdagdag: kopyahin ang isang buong { ... },  at palitan ang laman.
+   id        = maikling pangalan, walang espasyo (hal. "the-boho-cat")
+   title     = pangalan ng artwork
+   image     = pangalan ng picture file (kasama sa folder ng website)
+   type      = hal. "Digital Art Print", "Minimalist Poster"
+   format    = optional, hal. "PNG · A4 / A3"
+   price     = hal. "₱150"  (iwanang "" kung wala pa)
+   forSale   = true para lumabas sa Shop, false kung display lang
+   gumroad   = link ng MISMONG produkto sa Gumroad (iwanang "" kung wala pa)
+   kofi      = link ng MISMONG produkto sa Ko-fi   (iwanang "" kung wala pa)
+   moreImages = optional, hal. ["BohoCat2.png"] para may slideshow
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      position: relative;
-      background:
-        radial-gradient(circle at 15% 18%, rgba(255, 227, 200, 0.65), transparent 42%),
-        radial-gradient(circle at 85% 30%, rgba(156, 203, 240, 0.55), transparent 45%),
-        linear-gradient(180deg, #F6EBD3 0%, #E7F0F6 54%, #C5E0F2 100%);
-      color: var(--ink);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Animated Water Waves in Background */
-    .bg-ocean-waves {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .bg-wave-band {
-      position: absolute;
-      left: 0;
-      width: 200%;
-      height: 145px;
-      background-repeat: repeat-x;
-      background-size: 50% 100%;
-    }
-
-    .bg-wave-1 {
-      bottom: 88px;
-      opacity: 0.36;
-      animation: waveDrift 18s linear infinite;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C240,110 440,12 680,58 C920,104 1060,24 1200,60 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
-    }
-
-    .bg-wave-2 {
-      bottom: 50px;
-      opacity: 0.48;
-      animation: waveDrift 12s linear reverse infinite;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,8 480,102 740,54 C960,16 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
-    }
-
-    @keyframes waveDrift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .navbar,
-    .section,
-    .footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Sticky Glass Navbar */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      border-bottom: 1px solid rgba(31, 74, 102, 0.12);
-      position: sticky;
-      top: 0;
-      background-color: rgba(246, 235, 211, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      z-index: 30;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--ink);
-      margin-left: 24px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: opacity 0.2s;
-    }
-
-    nav a:hover {
-      opacity: 0.55;
-    }
-
-    /* Logo with Continuous Gentle Wave Motion */
-    .logo {
-      display: inline-flex;
-      align-items: baseline;
-      text-decoration: none;
-      color: var(--sea);
-      line-height: 1;
-    }
-
-    .logo-mj {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      display: inline-block;
-      animation: mjBob 4.5s ease-in-out infinite;
-    }
-
-    .logo-name {
-      font-family: 'Mrs Saint Delafield', cursive;
-      font-size: 2.65rem;
-      font-weight: 400;
-      margin-left: -0.15em;
-      letter-spacing: 0;
-      display: inline-block;
-      transform-origin: left center;
-      animation: davisWave 4.5s ease-in-out infinite;
-      transition: transform 0.35s ease;
-    }
-
-    .logo:hover .logo-name {
-      animation-play-state: paused;
-      transform: translateY(-4px) rotate(-4deg);
-    }
-
-    @keyframes mjBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2px); }
-    }
-
-    @keyframes davisWave {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      35% { transform: translateY(-3.5px) rotate(-3deg); }
-      70% { transform: translateY(1.5px) rotate(1.5deg); }
-    }
-
-    /* Artworks Section */
-    .section {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 64px 8% 88px;
-    }
-
-    .link-btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--sea-deep);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--sea-deep);
-      padding-bottom: 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .link-btn:hover {
-      opacity: 0.65;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 24px 0 36px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .section-header h1,
-    .section-header h2 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 2.75rem;
-      font-weight: 400;
-      color: var(--sea);
-      line-height: 1.1;
-    }
-
-    .section-header span {
-      font-size: 0.85rem;
-      color: var(--ink);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 26px;
-    }
-
-    .card {
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border-radius: 22px;
-      padding: 16px 16px 22px;
-      box-shadow:
-        0 16px 38px rgba(31, 74, 102, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.78);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      background: rgba(246, 235, 211, 0.72);
-    }
-
-    .img-box {
-      aspect-ratio: 4 / 5;
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background-color: rgba(255, 227, 200, 0.45);
-    }
-
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-
-    .card:hover .img-box img {
-      transform: scale(1.03);
-    }
-
-    .card h3 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.6rem;
-      font-weight: 400;
-      color: var(--sea);
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      color: #24506E;
-      margin: 4px 0 14px;
-    }
-
-    .card .link-btn {
-      align-self: flex-start;
-      margin-top: auto;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 64px 8% 40px;
-      background-color: var(--sea-deep);
-      z-index: 15;
-    }
-
-    .footer .logo,
-    .footer .logo-mj,
-    .footer .logo-name {
-      color: var(--sand);
-    }
-
-    .footer-note {
-      font-size: 0.9rem;
-      color: #DCEBF7;
-      margin: 12px 0 24px;
-    }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-
-    .socials a {
-      text-decoration: none;
-      color: var(--sand);
-      font-size: 0.88rem;
-      letter-spacing: 1px;
-    }
-
-    .socials a:hover {
-      opacity: 0.55;
-    }
-
-    .copyright {
-      font-size: 0.78rem;
-      color: #B8D4E4;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--lavender);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 760px) {
-      .navbar {
-        flex-direction: column;
-        gap: 12px;
-        padding: 18px 6%;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px 16px;
-      }
-
-      nav a {
-        margin-left: 0;
-      }
-
-      .section {
-        padding: 44px 5% 72px;
-      }
-
-      .card {
-        border-radius: 18px;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="effects.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="effects.js" defer></script>
-</head>
-<body>
-
-  <div class="bg-ocean-waves" aria-hidden="true">
-    <div class="bg-wave-band bg-wave-1"></div>
-    <div class="bg-wave-band bg-wave-2"></div>
-  </div>
-
-  <header class="navbar">
-    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
-    <nav>
-      <a href="AboutMe.html">About</a>
-      <a href="Lifestyle.html">Lifestyle</a>
-      <a href="Poetry.html">Poetry</a>
-      <a href="Artwork.html">Artworks</a>
-      <a href="Shop.html">Shop</a>
-      <a href="Testimonials.html">Kind Words</a>
-      <a href="Connect.html">Connect</a>
-    </nav>
-  </header>
-
-  <section id="artworks" class="section">
-    <div>
-      <a href="index.html" class="link-btn">← Back to Home</a>
-    </div>
-
-    <div class="section-header">
-      <h1>Artworks &amp; Print Shop</h1>
-      <span>Original illustrations &amp; digital downloads</span>
-    </div>
-
-    <div class="grid" id="shop">
-      <div class="card">
-        <div class="img-box protected-artwork" data-images="">
-          <img src="Bohogirlinblue.png" alt="Boho Girl in Blue" loading="lazy" decoding="async" draggable="false">
-          <span class="artwork-watermark-tag">MJ Davis</span>
-        </div>
-        <h3>Boho Girl in Blue</h3>
-        <p>Digital Art Print — ₱</p>
-        <a href="#" class="link-btn">Order / Details →</a>
-      </div>
-
-      <div class="card">
-        <div class="img-box protected-artwork" data-images="">
-          <img src="BlackGirlTerracotta.png" alt="Black Girl in Terracotta" loading="lazy" decoding="async" draggable="false">
-          <span class="artwork-watermark-tag">MJ Davis</span>
-        </div>
-        <h3>Black Girl in Terracotta</h3>
-        <p>Minimalist Poster — ₱</p>
-        <a href="#" class="link-btn">Order / Details →</a>
-      </div>
-
-      <div class="card">
-        <div class="img-box protected-artwork" data-images="">
-          <img src="BohoCat.png" alt="The Boho Cat" loading="lazy" decoding="async" draggable="false">
-          <span class="artwork-watermark-tag">MJ Davis</span>
-        </div>
-        <h3>The Boho Cat</h3>
-        <p>Printable Wall Art — ₱</p>
-        <a href="#" class="link-btn">Order / Details →</a>
-      </div>
-    </div>
-  </section>
-
-  <footer id="connect" class="footer">
-    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
-    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
-    <div class="socials">
-      <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
-      <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
-      <a href="#" target="_blank" rel="noopener noreferrer">Gumroad</a>
-    </div>
-    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
-  </footer>
-
-</body>
-</html>
+   Kapag walang gumroad at kofi link, "Coming soon" ang lalabas na button sa Shop.
+   ===================================================================== */
+const ARTWORKS = [
+  {
+    id: "boho-girl-in-blue",
+    title: "Boho Girl in Blue",
+    image: "Bohogirlinblue.png",
+    type: "Digital Art Print",
+    format: "",
+    price: "",
+    forSale: true,
+    gumroad: "",
+    kofi: ""
+  },
+  {
+    id: "black-girl-in-terracotta",
+    title: "Black Girl in Terracotta",
+    image: "BlackGirlTerracotta.png",
+    type: "Minimalist Poster",
+    format: "",
+    price: "",
+    forSale: true,
+    gumroad: "",
+    kofi: ""
+  },
+  {
+    id: "the-boho-cat",
+    title: "The Boho Cat",
+    image: "BohoCat.png",
+    type: "Printable Wall Art",
+    format: "",
+    price: "",
+    forSale: true,
+    gumroad: "",
+    kofi: ""
+  }
+];
