@@ -10,17 +10,23 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* Home lang ang may waves (tingnan ang effects.css) */
-  const homePath = location.pathname.replace(/index\.html$/i, '');
-  if (/\/$/.test(homePath)) root.classList.add('page-home');
+  /* Waves sa likod: nasa lahat ng page. Kung wala sa HTML, ilalagay dito. */
+  if (!document.querySelector('.bg-ocean-waves')) {
+    const waves = document.createElement('div');
+    waves.className = 'bg-ocean-waves';
+    waves.setAttribute('aria-hidden', 'true');
+    waves.innerHTML = '<div class="bg-wave-band bg-wave-1"></div><div class="bg-wave-band bg-wave-2"></div><div class="bg-wave-band bg-wave-3"></div>';
+    document.body.insertBefore(waves, document.body.firstChild);
+  }
 
-  /* ---------- 1. Titles: letra-letra, gradient, sumasayaw sa hover ---------- */
+  /* ---------- 1. Titles at descriptions: letra-letra ---------- */
   const C1 = [40, 95, 128], C2 = [47, 120, 200], C3 = [111, 99, 208];
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const colorAt = t => (t < 0.5 ? mix(C1, C2, t * 2) : mix(C2, C3, (t - 0.5) * 2));
 
-  function splitHeading(el) {
-    const label = el.textContent.trim().replace(/\s+/g, ' ');
+  /* Hinahati ang text sa mga letra (hindi ginagalaw ang <br>, <em>, <strong>).
+     opts.gradient = kulay-gradient ang bawat letra (titles lang) */
+  function splitInto(el, opts) {
     let total = 0;
     const count = n => { if (n.nodeType === 3) total += n.nodeValue.replace(/\s/g, '').length; else n.childNodes.forEach(count); };
     count(el);
@@ -34,45 +40,77 @@
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
             const w = document.createElement('span');
             w.className = 'w';
-            w.setAttribute('aria-hidden', 'true');
+            if (opts.hideWords) w.setAttribute('aria-hidden', 'true');
             Array.from(part).forEach(ch => {
               const s = document.createElement('span');
               s.className = 'ch';
               s.textContent = ch;
-              const t = total > 1 ? i / (total - 1) : 0;
               s.style.setProperty('--i', i);
-              s.style.color = 'rgb(' + colorAt(t).join(',') + ')';
+              if (opts.gradient) {
+                const t = total > 1 ? i / (total - 1) : 0;
+                s.style.color = 'rgb(' + colorAt(t).join(',') + ')';
+              }
               i++;
               w.appendChild(s);
             });
             frag.appendChild(w);
           });
           node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
           walk(child);
         }
       });
     };
     walk(el);
+    return total;
+  }
+
+  function splitHeading(el) {
+    const label = el.textContent.trim().replace(/\s+/g, ' ');
+    const total = splitInto(el, { gradient: !el.closest('.connect-ocean-panel, .footer'), hideWords: true });
     el.setAttribute('aria-label', label);
     el.classList.add('split');
     return total;
   }
 
-  $$('.hero h1, .section-header h1, .section-header h2, .poem-header h1, .card h3, .poem-card h3').forEach(el => {
+  $$('.hero h1, .section-header h1, .section-header h2, .poem-header h1, .card h3, .poem-card h3, .journal-item h3, .about-lists h3, .connect-form-panel h2, .support h2').forEach(el => {
     const total = splitHeading(el);
     if (el.matches('.hero h1') && !reduce) {
-      el.classList.add('intro');
-      setTimeout(() => el.classList.remove('intro'), total * 30 + 1400);
+      el.classList.add('hero-intro');
+      setTimeout(() => el.classList.remove('hero-intro'), total * 30 + 1400);
     }
+  });
+
+  /* Descriptions: kapag tinapat ang mouse, tumatalbog ang letra at mga katabi nito (alon) */
+  const RIPPLE_RANGE = 3;
+  $$('.about-story p, .about-lists li, .poem-centered p, .poem-excerpt, .journal-item p, .intro, .support p, .connect-hint, .section-header > span, .card .meta, .quote p').forEach(el => {
+    splitInto(el, { gradient: false, hideWords: false });
+    el.classList.add('ripple');
+    const chars = $$('.ch', el);
+    if (reduce) return;
+    el.addEventListener('pointerover', e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const c = e.target.closest && e.target.closest('.ch');
+      if (!c || c.classList.contains('bump')) return;
+      const idx = +c.style.getPropertyValue('--i');
+      for (let k = -RIPPLE_RANGE; k <= RIPPLE_RANGE; k++) {
+        const n = chars[idx + k];
+        if (!n) continue;
+        n.style.setProperty('--k', Math.abs(k));
+        n.classList.remove('bump');
+        void n.offsetWidth;
+        n.classList.add('bump');
+        n.addEventListener('animationend', () => n.classList.remove('bump'), { once: true });
+      }
+    });
   });
 
   /* ---------- 2. Reveal habang nagsa-scroll ----------
      Hindi kasama ang footer at ang about photo: ang mga gumagalaw na
      nasa dulo ng page ang nagpapatalon ng scroll at footer. */
   const revealSel = [
-    '.hero > :not(h1)', '.section-header', '.about-grid > :not(.about-photo)', '.about-lists > div',
-    '.poem-card', '.card', '.featured-item', '.journal-item', '.form-card',
+    '.glass-hero > :not(h1)', '.section-header', '.about-grid > :not(.about-photo)', '.about-lists > div',
+    '.poem-card', '.card', '.featured-item', '.journal-item', '.step', '.support', '.quote', '.connect-card',
     '.poem-header', '.poem-centered p'
   ].join(',');
   const revealEls = $$(revealSel);
@@ -301,23 +339,4 @@
   });
   addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving'); });
 
-  /* ---------- 7. Footer laging nasa ilalim kahit maikli ang page ---------- */
-  const footer = document.querySelector('.footer');
-  function stickFooter() {
-    if (!footer) return;
-    footer.style.marginTop = '';
-    const base = parseFloat(getComputedStyle(footer).marginTop) || 0;
-    const free = root.clientHeight - (footer.getBoundingClientRect().bottom + window.scrollY);
-    if (free > 1) footer.style.marginTop = (base + free) + 'px';
-  }
-  stickFooter();
-  addEventListener('load', stickFooter);
-  addEventListener('resize', stickFooter);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(stickFooter);
-  if ('ResizeObserver' in window && footer) {
-    const ro = new ResizeObserver(stickFooter);
-    Array.from(document.body.children).forEach(el => {
-      if (el !== footer && el.nodeType === 1 && !/^(SCRIPT|STYLE|LINK)$/.test(el.tagName) && !el.classList.contains('lb')) ro.observe(el);
-    });
-  }
 })();
