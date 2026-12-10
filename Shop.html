@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="effects.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="effects.js" defer></script>
+  <title>Shop | MJ Davis</title>
+  <meta name="description" content="Digital art prints by MJ Davis. Download instantly and print at home.">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
+    <nav>
+      <a href="AboutMe.html">About</a>
+      <a href="Lifestyle.html">Lifestyle</a>
+      <a href="Poetry.html">Poetry</a>
+      <a href="Artwork.html">Artworks</a>
+      <a href="Shop.html" aria-current="page">Shop</a>
+      <a href="Testimonials.html">Kind Words</a>
+      <a href="Connect.html">Connect</a>
+    </nav>
+  </header>
+
+  <section id="shop" class="section">
+    <div><a href="index.html" class="link-btn">← Back to Home</a></div>
+
+    <div class="section-header">
+      <h1>Shop</h1>
+      <span>Digital prints &middot; instant download</span>
+    </div>
+    <p class="intro">Download, print at home or at a local print shop, and make a little corner of your space feel like yours.</p>
+
+    <div class="steps">
+      <div class="step"><b>1</b>Choose a print you love.</div>
+      <div class="step"><b>2</b>Pay on Gumroad or Ko-fi, whichever you prefer.</div>
+      <div class="step"><b>3</b>Download your file right after paying.</div>
+    </div>
+
+    <div class="grid" id="products"></div>
+    <noscript><p class="empty">Please turn on JavaScript to see the shop.</p></noscript>
+    <p class="shop-note">All prints are digital downloads for personal use only. Please don't resell or share the files.</p>
+
+    <div class="support">
+      <div>
+        <h2>Support &amp; custom work</h2>
+        <p>Love what I make? You can support me on Ko-fi, or send me a message if you have something special in mind.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Support on Ko-fi ↗</a>
+        <a class="btn-ghost" href="Connect.html">Send a message</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="connect" class="footer">
+    <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
+    <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="#" target="_blank" rel="noopener noreferrer">Gumroad</a><!-- PALITAN ang # ng Gumroad link mo -->
+    </div>
+    <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="artworks.js"></script>
+  <script>
+    (function () {
+      const { el, safeUrl, Modal } = window.MJ;
+      const all = (typeof ARTWORKS !== 'undefined' && Array.isArray(ARTWORKS)) ? ARTWORKS : [];
+      const items = all.filter(a => a.forSale);
+      const grid = document.getElementById('products');
+      if (!items.length) {
+        grid.replaceWith(el('p', { class: 'empty', text: 'New prints are coming soon.' }));
+        return;
+      }
+
+      function openBuy(a) {
+        const g = safeUrl(a.gumroad), k = safeUrl(a.kofi);
+        const opts = el('div', { class: 'buy-options' });
+        if (g) opts.append(el('a', { class: 'btn-ghost', href: g, target: '_blank', rel: 'noopener noreferrer', text: 'Buy on Gumroad ↗' }));
+        if (k) opts.append(el('a', { class: 'btn-ghost', href: k, target: '_blank', rel: 'noopener noreferrer', text: 'Buy on Ko-fi ↗' }));
+        const content = el('div', { class: 'buy' },
+          el('p', { class: 'eyebrow', text: a.type || 'Digital download' }),
+          el('h2', { text: a.title }),
+          a.price ? el('p', { class: 'price', text: a.price }) : null,
+          (g || k) ? el('p', { text: 'Where would you like to buy?' }) : el('p', { text: "This one isn't listed yet. Please check back soon!" }),
+          opts,
+          el('ul', { class: 'fine' },
+            el('li', { text: 'Opens in a new tab' }),
+            el('li', { text: 'Your file is delivered by the platform right after payment' }),
+            el('li', { text: 'For personal use only' })));
+        Modal.open(content, { label: 'Buy ' + a.title, className: 'narrow' });
+      }
+
+      function build(a) {
+        const img = el('img', { src: a.image, alt: a.title, loading: 'lazy', decoding: 'async', draggable: 'false' });
+        const thumb = el('a', { class: 'art-thumb zoomable protected-artwork', href: 'Artwork.html#' + a.id, 'aria-label': 'See the story behind ' + a.title },
+          img, el('span', { class: 'artwork-watermark-tag', text: 'MJ Davis' }));
+        thumb.addEventListener('contextmenu', e => e.preventDefault());
+        const ready = !!(safeUrl(a.gumroad) || safeUrl(a.kofi));
+        const btn = el('button', { type: 'button', class: 'btn', disabled: !ready, text: ready ? 'Get this print' : 'Coming soon' });
+        btn.addEventListener('click', () => openBuy(a));
+        return el('article', { class: 'card shop-card', id: 'shop-' + a.id },
+          thumb,
+          el('h3', { text: a.title }),
+          el('p', { class: 'meta', text: [a.type || 'Digital download', a.format].filter(Boolean).join(' · ') }),
+          el('p', { class: 'price', text: a.price || 'Price coming soon' }),
+          btn);
+      }
+
+      items.forEach(a => grid.appendChild(build(a)));
+
+      const id = decodeURIComponent(location.hash.slice(1));
+      const card = id && document.getElementById('shop-' + id);
+      if (card) {
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('flash');
+        }, 400);
+      }
+    })();
+  </script>
+</body>
+</html>
