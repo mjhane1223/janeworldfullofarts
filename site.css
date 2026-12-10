@@ -364,18 +364,17 @@ body.modal-lock { overflow: hidden; }
   border-top: 1px solid rgba(255, 255, 255, 0.22);
   z-index: 15;
 }
-/* Waves sa ibabaw ng footer: kita kahit maikli ang page o kahit anong device.
-   Kapag humaba ang laman ng page, sumasabay lang sila sa footer. */
-.footer::before, .footer::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px);
-  pointer-events: none; background-repeat: repeat-x; background-size: 1200px 100%;
-}
-.footer::before {
-  height: 96px; opacity: 0.75; animation: waveShift 20s linear infinite;
+/* Waves sa taas ng footer: NASA LIKOD ng lahat ng boxes (z-index 1, ang content ay 2).
+   Kita kahit maikli ang page o kahit anong device. */
+.wave-shore + .footer { margin-top: 0; }
+.wave-shore { position: relative; z-index: 1; height: 0; margin-top: auto; pointer-events: none; }
+.shore-band { position: absolute; left: 0; right: 0; bottom: -1px; background-repeat: repeat-x; background-size: 1200px 100%; }
+.shore-1 {
+  height: 150px; opacity: 0.6; animation: waveShift 20s linear infinite;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C220,115 420,10 660,58 C900,106 1050,25 1200,64 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
 }
-.footer::after {
-  height: 64px; opacity: 0.9; animation: waveShift 12s linear infinite reverse;
+.shore-2 {
+  height: 100px; opacity: 0.75; animation: waveShift 12s linear infinite reverse;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,5 480,105 740,56 C960,15 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
 }
 @keyframes waveShift { to { background-position-x: -1200px; } }
