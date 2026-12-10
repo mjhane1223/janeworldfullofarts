@@ -7,491 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --sand: #F6EBD3;
-      --sea: #2F6F94;
-      --sea-deep: #285F80;
-      --ink: #1F4A66;
-      --sky: #9CCBF0;
-      --sky-mist: #D5E8F5;
-      --lavender: #B8B4F0;
-      --blush: #F3C6DD;
-      --peach: #FFE3C8;
-      --glass-shell: rgba(246, 235, 211, 0.34);
-      --glass-ocean: rgba(111, 168, 206, 0.44);
-      --glass-form: rgba(244, 248, 251, 0.36);
-      --glass-field: rgba(255, 255, 255, 0.24);
-      --glass-border: rgba(255, 255, 255, 0.85);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      position: relative;
-      background:
-        radial-gradient(circle at 15% 18%, rgba(255, 227, 200, 0.65), transparent 42%),
-        radial-gradient(circle at 85% 30%, rgba(156, 203, 240, 0.55), transparent 45%),
-        linear-gradient(180deg, #F6EBD3 0%, #E7F0F6 54%, #C5E0F2 100%);
-      color: var(--ink);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .connect-bg-waves {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .bg-wave-band {
-      position: absolute;
-      left: 0;
-      width: 200%;
-      height: 150px;
-      background-repeat: repeat-x;
-      background-size: 50% 100%;
-    }
-
-    .bg-wave-back {
-      bottom: 92px;
-      opacity: 0.42;
-      animation: waveDrift 17s linear infinite;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,62 C230,114 430,12 670,58 C910,104 1050,24 1200,62 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
-    }
-
-    .bg-wave-front {
-      bottom: 54px;
-      opacity: 0.55;
-      animation: waveDrift 11s linear reverse infinite;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,6 480,104 740,56 C960,16 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
-    }
-
-    @keyframes waveDrift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .navbar,
-    .connect-section,
-    .footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      border-bottom: 1px solid rgba(31, 74, 102, 0.12);
-      position: sticky;
-      top: 0;
-      background-color: rgba(246, 235, 211, 0.62);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      z-index: 30;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--ink);
-      margin-left: 24px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: opacity 0.2s;
-    }
-
-    nav a:hover {
-      opacity: 0.55;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: baseline;
-      text-decoration: none;
-      color: var(--sea);
-      line-height: 1;
-    }
-
-    .logo-mj {
-      font-family: 'Instrument Serif', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      display: inline-block;
-      animation: mjBob 4.5s ease-in-out infinite;
-    }
-
-    .logo-name {
-      font-family: 'Mrs Saint Delafield', cursive;
-      font-size: 2.65rem;
-      font-weight: 400;
-      margin-left: -0.15em;
-      letter-spacing: 0;
-      display: inline-block;
-      transform-origin: left center;
-      animation: davisWave 4.5s ease-in-out infinite;
-      transition: transform 0.35s ease;
-    }
-
-    .logo:hover .logo-name {
-      animation-play-state: paused;
-      transform: translateY(-4px) rotate(-4deg);
-    }
-
-    @keyframes mjBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2px); }
-    }
-
-    @keyframes davisWave {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      35% { transform: translateY(-3.5px) rotate(-3deg); }
-      70% { transform: translateY(1.5px) rotate(1.5deg); }
-    }
-
-    .link-btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--sea-deep);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--sea-deep);
-      padding-bottom: 3px;
-      margin-bottom: 24px;
-    }
-
-    .connect-section {
-      max-width: 960px;
-      margin: 56px auto 96px;
-      padding: 0 8%;
-    }
-
-    .connect-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 0.92fr 1.28fr;
-      border-radius: 28px;
-      overflow: hidden;
-      background: var(--glass-shell);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 20px 48px rgba(31, 74, 102, 0.09),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    .connect-ocean-panel {
-      position: relative;
-      padding: 44px 44px 44px 36px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 227, 200, 0.45), transparent 58%),
-        radial-gradient(circle at 80% 85%, rgba(184, 180, 240, 0.38), transparent 58%),
-        linear-gradient(160deg, rgba(156, 203, 240, 0.56) 0%, rgba(91, 154, 194, 0.58) 55%, rgba(40, 95, 128, 0.68) 100%);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border-right: 1px solid rgba(255, 255, 255, 0.5);
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 360px;
-    }
-
-    .connect-ocean-panel::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: -1px;
-      width: 32px;
-      height: 100%;
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 400' preserveAspectRatio='none'%3E%3Cpath d='M36,0 L36,400 L12,400 C30,320 0,250 18,185 C35,120 4,65 18,0 Z' fill='rgba(244,248,251,0.36)'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-
-    .connect-badge {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      background-color: rgba(246, 235, 211, 0.32);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      color: #FFFFFF;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .connect-ocean-panel h1 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 2.4rem;
-      font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 12px;
-      text-shadow: 0 2px 14px rgba(31, 74, 102, 0.18);
-    }
-
-    .connect-ocean-panel p {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.94);
-    }
-
-    .connect-perks {
-      list-style: none;
-      margin-top: 22px;
-      font-size: 0.82rem;
-      color: rgba(246, 235, 211, 0.95);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .connect-form-panel {
-      padding: 44px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: var(--glass-form);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-    }
-
-    .connect-form-panel h2 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 2.05rem;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .connect-hint {
-      font-size: 0.84rem;
-      color: #4A6F88;
-      margin-bottom: 22px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .form-grid .field-group {
-      margin-bottom: 0;
-    }
-
-    .field-group label {
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      padding-left: 6px;
-    }
-
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(246, 235, 211, 0.18) 100%
-      );
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      box-shadow:
-        0 8px 20px rgba(31, 74, 102, 0.05),
-        inset 0 1px 1px rgba(255, 255, 255, 0.85);
-      color: var(--ink);
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .field-group input::placeholder {
-      color: rgba(31, 74, 102, 0.52);
-    }
-
-    .field-group input:focus,
-    .field-group select:focus {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(246, 235, 211, 0.32) 100%
-      );
-      border-color: #FFFFFF;
-      box-shadow:
-        0 10px 24px rgba(47, 111, 148, 0.12),
-        0 0 0 3px rgba(47, 111, 148, 0.14);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 30px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 999px;
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      background-color: rgba(40, 95, 128, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--sand);
-      transition: all 0.3s ease;
-      cursor: pointer;
-      align-self: flex-start;
-      margin-top: 6px;
-    }
-
-    .btn:hover {
-      background-color: rgba(246, 235, 211, 0.58);
-      color: var(--sea-deep);
-      border-color: rgba(255, 255, 255, 0.85);
-    }
-
-    .form-status {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: var(--sea-deep);
-      min-height: 20px;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 64px 8% 40px;
-      background-color: rgba(40, 95, 128, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      z-index: 15;
-    }
-
-    .footer .logo,
-    .footer .logo-mj,
-    .footer .logo-name {
-      color: var(--sand);
-    }
-
-    .footer-note {
-      font-size: 0.9rem;
-      color: #DCEBF7;
-      margin: 12px 0 18px;
-    }
-
-    .copyright {
-      font-size: 0.78rem;
-      color: #B8D4E4;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    select:focus-visible {
-      outline: 2px solid var(--lavender);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 760px) {
-      .navbar {
-        flex-direction: column;
-        gap: 12px;
-        padding: 18px 6%;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px 16px;
-      }
-
-      nav a {
-        margin-left: 0;
-      }
-
-      .connect-section {
-        margin: 36px auto 72px;
-        padding: 0 5%;
-      }
-
-      .connect-card {
-        grid-template-columns: 1fr;
-      }
-
-      .connect-ocean-panel {
-        min-height: auto;
-        padding: 32px 24px 42px;
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-      }
-
-      .connect-ocean-panel::after {
-        top: auto;
-        bottom: -1px;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: 24px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0,28 L400,28 L400,10 C325,26 260,2 195,15 C130,28 65,4 0,16 Z' fill='rgba(244,248,251,0.36)'/%3E%3C/svg%3E");
-      }
-
-      .connect-form-panel {
-        padding: 28px 22px 34px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="effects.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
 </head>
 <body>
 
-  <div class="connect-bg-waves" aria-hidden="true">
-    <div class="bg-wave-band bg-wave-back"></div>
-    <div class="bg-wave-band bg-wave-front"></div>
+  <div class="bg-ocean-waves" aria-hidden="true">
+    <div class="bg-wave-band bg-wave-1"></div>
+    <div class="bg-wave-band bg-wave-2"></div>
+    <div class="bg-wave-band bg-wave-3"></div>
   </div>
 
   <header class="navbar">
@@ -503,14 +29,12 @@
       <a href="Artwork.html">Artworks</a>
       <a href="Shop.html">Shop</a>
       <a href="Testimonials.html">Kind Words</a>
-      <a href="Connect.html">Connect</a>
+      <a href="Connect.html" aria-current="page">Connect</a>
     </nav>
   </header>
 
-  <section id="connect" class="connect-section">
-    <div>
-      <a href="index.html" class="link-btn">← Back to Home</a>
-    </div>
+<section id="connect" class="connect-section">
+    <div class="back-row"><a href="index.html" class="link-btn">← Back to Home</a></div>
 
     <div class="connect-card">
       <div class="connect-ocean-panel">
@@ -524,7 +48,7 @@
             <li>• Slow-living &amp; lifestyle notes</li>
           </ul>
         </div>
-        <p style="font-size: 0.78rem; opacity: 0.88; margin-top: 24px;">Automatic welcome email • No redirects</p>
+        <p class="connect-fine">Automatic welcome email • No redirects</p>
       </div>
 
       <div class="connect-form-panel">
@@ -535,11 +59,11 @@
           <div class="form-grid">
             <div class="field-group">
               <label for="subscriber-name">Name</label>
-              <input id="subscriber-name" name="FIRSTNAME" type="text" placeholder="Enter your name" required>
+              <input id="subscriber-name" name="FIRSTNAME" type="text" placeholder="Your name" required>
             </div>
             <div class="field-group">
               <label for="subscriber-email">Email Address</label>
-              <input id="subscriber-email" name="EMAIL" type="email" placeholder="Enter your email address" required>
+              <input id="subscriber-email" name="EMAIL" type="email" placeholder="you@email.com" required>
             </div>
           </div>
 
@@ -564,8 +88,8 @@
       </div>
     </div>
 
-    <div class="connect-card" id="message" style="margin-top:28px;">
-      <div class="connect-form-panel" style="grid-column:1 / -1;">
+    <div class="connect-card" id="message">
+      <div class="connect-form-panel wide">
         <h2>Send me a message</h2>
         <p class="connect-hint">Feel free to leave a testimonial, I love reading messages.</p>
         <form id="message-form" class="msg-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
@@ -605,17 +129,25 @@
     </script>
   </section>
 
-  <footer class="footer">
+  <footer class="footer" id="site-footer">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
     <p class="footer-note">Thank you for visiting my quiet corner on the internet.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/janed_art23/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://ko-fi.com/janed_art23" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a href="https://www.threads.com/@janed_art23" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="https://4621322690747.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
+    </div>
     <p class="copyright">© 2026 MJ Davis. All rights reserved.</p>
   </footer>
+
 
   <script>
     (function () {
       const form = document.getElementById('subscribe-form');
       const statusEl = document.getElementById('form-status');
       const submitBtn = document.getElementById('subscribe-btn');
+      const btnLabel = submitBtn ? submitBtn.textContent : 'Notify Me';
       if (!form || !statusEl) return;
 
       form.addEventListener('submit', async function (e) {
@@ -645,10 +177,100 @@
           statusEl.textContent = 'Something went wrong. Please try again in a moment.';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Subscribe';
+          submitBtn.textContent = btnLabel;
         }
       });
     })();
+  </script>
+
+
+  <script>
+/* Pinapalitan ang plain na dropdown ng glass dropdown (nananatili ang totoong <select> para gumana ang form) */
+(function () {
+  document.querySelectorAll('.field-group select').forEach(function (sel) {
+    var wrap = document.createElement('div');
+    wrap.className = 'glass-select';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add('gs-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+
+    var label = document.querySelector('label[for="' + sel.id + '"]');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gs-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    if (label) {
+      label.id = label.id || sel.id + '-label';
+      btn.setAttribute('aria-labelledby', label.id + ' ' + sel.id + '-btn');
+    }
+    btn.id = sel.id + '-btn';
+    var txt = document.createElement('span');
+    btn.appendChild(txt);
+
+    var list = document.createElement('ul');
+    list.className = 'gs-list';
+    list.setAttribute('role', 'listbox');
+    list.id = sel.id + '-list';
+    btn.setAttribute('aria-controls', list.id);
+
+    var opts = Array.prototype.map.call(sel.options, function (o, i) {
+      var li = document.createElement('li');
+      li.className = 'gs-opt';
+      li.setAttribute('role', 'option');
+      li.textContent = o.textContent;
+      li.dataset.i = i;
+      li.addEventListener('click', function () { choose(i); close(true); });
+      list.appendChild(li);
+      return li;
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+
+    var active = sel.selectedIndex;
+    function paint() {
+      txt.textContent = sel.options[sel.selectedIndex].textContent;
+      opts.forEach(function (li, i) {
+        li.setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false');
+        li.classList.toggle('active', i === active);
+      });
+    }
+    function choose(i) {
+      sel.selectedIndex = i;
+      active = i;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      paint();
+    }
+    function open() { wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); active = sel.selectedIndex; paint(); }
+    function close(refocus) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+    function isOpen() { return wrap.classList.contains('open'); }
+
+    btn.addEventListener('click', function () { isOpen() ? close() : open(); });
+    btn.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen()) { open(); return; }
+        active = Math.max(0, Math.min(opts.length - 1, active + (k === 'ArrowDown' ? 1 : -1)));
+        paint();
+      } else if (k === 'Home' || k === 'End') {
+        if (isOpen()) { e.preventDefault(); active = k === 'Home' ? 0 : opts.length - 1; paint(); }
+      } else if (k === 'Enter' || k === ' ') {
+        if (isOpen()) { e.preventDefault(); choose(active); close(); }
+      } else if (k === 'Escape') {
+        if (isOpen()) { e.preventDefault(); close(true); }
+      } else if (k === 'Tab') {
+        close();
+      }
+    });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+    if (sel.form) sel.form.addEventListener('reset', function () { setTimeout(function () { active = sel.selectedIndex; paint(); }, 0); });
+    paint();
+  });
+})();
+
   </script>
 
 </body>
