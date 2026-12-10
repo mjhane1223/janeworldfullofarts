@@ -364,6 +364,21 @@ body.modal-lock { overflow: hidden; }
   border-top: 1px solid rgba(255, 255, 255, 0.22);
   z-index: 15;
 }
+/* Waves sa ibabaw ng footer: kita kahit maikli ang page o kahit anong device.
+   Kapag humaba ang laman ng page, sumasabay lang sila sa footer. */
+.footer::before, .footer::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px);
+  pointer-events: none; background-repeat: repeat-x; background-size: 1200px 100%;
+}
+.footer::before {
+  height: 96px; opacity: 0.75; animation: waveShift 20s linear infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C220,115 420,10 660,58 C900,106 1050,25 1200,64 L1200,120 L0,120 Z' fill='%239CCBF0'/%3E%3C/svg%3E");
+}
+.footer::after {
+  height: 64px; opacity: 0.9; animation: waveShift 12s linear infinite reverse;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C260,5 480,105 740,56 C960,15 1090,82 1200,48 L1200,120 L0,120 Z' fill='%23B8DDF3'/%3E%3C/svg%3E");
+}
+@keyframes waveShift { to { background-position-x: -1200px; } }
 .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
 .footer-note { font-size: 0.9rem; color: #DCEBF7; margin: 12px 0 24px; }
 .socials { display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
@@ -393,11 +408,4 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outl
   .connect-ocean-panel { min-height: auto; padding: 32px 24px; border-radius: 28px 28px 0 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
   .connect-form-panel { padding: 28px 22px 34px; }
   .form-grid { grid-template-columns: 1fr; }
-}
-
-/* Phone: mataas ang footer, kaya itinaas ang waves para hindi matakpan nito */
-@media (max-width: 760px) {
-  .bg-wave-1 { bottom: 400px; height: 150px; }
-  .bg-wave-2 { bottom: 360px; height: 140px; }
-  .bg-wave-3 { bottom: 320px; height: 130px; }
 }
