@@ -243,8 +243,9 @@
       entries.forEach(e => {
         const btn = el('button', { type: 'button', class: 'link-btn', text: 'Read entry \u2192' });
         btn.addEventListener('click', () => openEntry(e));
+        const excerptText = e.excerpt ? '\u201C' + String(e.excerpt).replace(/^[\u201C\u201D"]+|[\u201C\u201D"]+$/g, '') + '\u201D' : '';
         list.appendChild(el('article', { class: 'journal-item', id: 'entry-' + e.id },
-          meta(e), el('h3', { text: e.title }), el('p', { text: e.excerpt || '' }), btn));
+          meta(e), el('h3', { text: e.title }), el('p', { text: excerptText }), btn));
       });
 
       function syncFromHash() {
