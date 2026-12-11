@@ -216,12 +216,13 @@ html.cursor-on, html.cursor-on * { cursor: none !important; }
 .btn, .btn-outline, .btn-ghost, .link-btn, .socials a, nav a, .logo, .card, .poem-card, .journal-item, .zoomable {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn:active, .btn-outline:active, .btn-ghost:active, .link-btn:active, .socials a:active, .logo:active { transform: scale(0.97); transition-duration: 0.12s; }
+/* Lahat ng pinipindot (buttons, Back to Home, menu, socials, logo): malambot na lumiliit at malambot ding bumabalik */
+.btn:active, .btn-outline:active, .btn-ghost:active, .link-btn:active, .socials a:active, nav a:active, .logo:active { scale: 0.96; transition-duration: 0.18s; }
 
 /* Fade sa pagpasok at paglipat ng page */
 body { animation: pageIn 0.6s ease both; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
-html.leaving body { opacity: 0; transition: opacity 0.26s ease; }
+html.leaving body { opacity: 0; transition: opacity 0.4s ease; }
 
 /* Mas magaang scroll sa phone */
 @media (max-width: 760px) {
