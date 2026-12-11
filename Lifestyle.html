@@ -81,6 +81,14 @@
           el('span', { class: 'date', text: fmt(e.date) }),
           (e.tags || []).map(t => el('span', { class: 'tag', text: t })));
       }
+      function splitTitle(text) {
+        let i = 0;
+        return el('h2', { class: 'split' }, String(text || '').split(/(\s+)/).map(part =>
+          /^\s+$/.test(part)
+            ? document.createTextNode(part)
+            : el('span', { class: 'w' }, [...part].map(ch => el('span', { class: 'ch', text: ch, style: '--i:' + (i++) })))
+        ));
+      }
       function openEntry(e) {
         const rel = e.related && safeUrl(e.related.href) ? e.related : null;
         const body = (e.body && e.body.length)
@@ -90,7 +98,7 @@
                   t.caption ? el('figcaption', { text: t.caption }) : null)
               : el('p', { text: t }))
           : el('p', { class: 'soon', text: 'The full entry is on its way.' });
-        Modal.open(el('article', { class: 'diary' }, meta(e), el('h2', { text: e.title }), body,
+        Modal.open(el('article', { class: 'diary' }, meta(e), splitTitle(e.title), body,
           rel ? el('p', { class: 'related' }, el('a', { class: 'link-btn', href: rel.href, text: rel.label + ' \u2192' })) : null),
           { label: e.title, className: 'paper' });
         history.replaceState(null, '', '#' + e.id);
