@@ -94,14 +94,16 @@ body > .navbar, body > .hero, body > .section, body > .connect-section, body > .
 nav a {
   text-decoration: none; color: var(--ink); margin-left: 24px;
   font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-  transition: opacity 0.2s;
+  display: inline-block;
+  transition: opacity 0.2s, scale 0.45s var(--ease);
 }
 nav a[aria-current="page"] { color: var(--sea); border-bottom: 1px solid var(--lavender); padding-bottom: 3px; }
 
-.logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; }
+.logo { display: inline-flex; align-items: baseline; text-decoration: none; color: var(--sea); line-height: 1; transition: scale 0.5s var(--ease), opacity 0.3s ease; }
 .logo-mj { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.32em; text-transform: uppercase; display: inline-block; animation: mjBob 4.5s ease-in-out infinite; }
-.logo-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 2.65rem; font-weight: 400; margin-left: -0.15em; display: inline-block; transform-origin: left center; animation: davisWave 4.5s ease-in-out infinite; transition: transform 0.35s ease; }
-.logo:hover .logo-name { animation-play-state: paused; transform: translateY(-4px) rotate(-4deg); }
+.logo-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 2.65rem; font-weight: 400; margin-left: -0.15em; display: inline-block; transform-origin: left center; animation: davisWave 4.5s ease-in-out infinite; transition: translate 0.6s var(--ease), rotate 0.6s var(--ease); }
+/* Hover: hindi na hinihinto ang galaw; may dagdag na maliit na angat (translate/rotate) na sumasabay nang malambot */
+.logo:hover .logo-name { translate: 0 -3px; rotate: -3deg; }
 @keyframes mjBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes davisWave { 0%, 100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-3.5px) rotate(-3deg); } 70% { transform: translateY(1.5px) rotate(1.5deg); } }
 
@@ -127,7 +129,7 @@ nav a[aria-current="page"] { color: var(--sea); border-bottom: 1px solid var(--l
 .empty { padding: 32px 26px; text-align: center; border-radius: 22px; font-family: 'Instrument Serif', serif; font-size: 1.4rem; color: var(--sea); }
 
 /* ---------- Links, buttons ---------- */
-.link-btn { display: inline-block; text-decoration: none; color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--sea-deep); padding-bottom: 2px; transition: color 0.3s ease, opacity 0.3s ease, transform 0.35s ease; }
+.link-btn { display: inline-block; text-decoration: none; color: var(--sea-deep); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--sea-deep); padding-bottom: 2px; transition: color 0.3s ease, opacity 0.3s ease, transform 0.35s ease, scale 0.45s var(--ease); }
 .link-btn:hover { color: var(--violet); }
 .back-row { margin-bottom: 6px; }
 button.link-btn { background: none; border: 0; border-bottom: 1px solid var(--sea-deep); cursor: pointer; font-family: 'Poppins', sans-serif; line-height: inherit; }
@@ -139,14 +141,13 @@ button.link-btn { background: none; border: 0; border-bottom: 1px solid var(--se
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.65);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s ease, background 0.35s ease, opacity 0.3s ease;
+  transition: transform 0.35s var(--ease), scale 0.45s var(--ease), box-shadow 0.35s ease, background 0.35s ease, opacity 0.3s ease;
 }
 .btn { color: #fff; background: linear-gradient(135deg, rgba(40, 95, 128, 0.92), rgba(47, 111, 148, 0.74)); box-shadow: 0 8px 24px rgba(40, 95, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 .btn-outline, .btn-ghost { color: var(--sea-deep); background: rgba(255, 255, 255, 0.35); box-shadow: 0 8px 24px rgba(40, 95, 128, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
 .btn:hover, .btn-outline:hover, .btn-ghost:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(40, 95, 128, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 .btn:hover { background: linear-gradient(135deg, rgba(40, 95, 128, 0.95), rgba(111, 99, 208, 0.80)); }
 .btn-outline:hover, .btn-ghost:hover { background: rgba(255, 255, 255, 0.55); }
-.btn:active, .btn-outline:active, .btn-ghost:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 
@@ -385,7 +386,7 @@ body.modal-lock { overflow: hidden; }
 .footer .logo, .footer .logo-mj, .footer .logo-name { color: var(--sand); }
 .footer-note { font-size: 0.9rem; color: #DCEBF7; margin: 12px 0 24px; }
 .socials { display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
-.socials a { text-decoration: none; color: var(--sand); font-size: 0.88rem; letter-spacing: 1px; transition: opacity 0.2s; }
+.socials a { text-decoration: none; color: var(--sand); font-size: 0.88rem; letter-spacing: 1px; transition: opacity 0.2s, scale 0.45s var(--ease); }
 .socials a:hover { opacity: 0.55; }
 .copyright { font-size: 0.78rem; color: #B8D4E4; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
@@ -412,4 +413,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outl
   .connect-form-panel { padding: 28px 22px 34px; }
   .form-grid { grid-template-columns: 1fr; }
 }
-
