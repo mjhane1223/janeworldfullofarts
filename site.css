@@ -245,6 +245,7 @@ button.link-btn { background: none; border: 0; border-bottom: 1px solid var(--se
 
 /* ---------- Kind Words ---------- */
 .wall { column-width: 250px; column-gap: 22px; }
+.wall > .empty { column-span: all; break-inside: avoid; }
 .quote { break-inside: avoid; margin: 0 0 22px; padding: 26px 24px 22px; border-radius: 22px; }
 .quote::before { content: "\201C"; display: block; font-family: 'Instrument Serif', serif; font-size: 3rem; line-height: 0.6; color: var(--lavender); margin-bottom: 8px; }
 .quote p { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--sea); overflow-wrap: anywhere; }
