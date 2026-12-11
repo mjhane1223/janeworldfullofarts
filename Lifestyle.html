@@ -10,6 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="effects.css">
+  <style>
+    .poem-centered .diary-img { margin: 1.6em auto; text-align: center; }
+    .poem-centered .diary-img img { display: block; width: auto; max-width: 100%; max-height: 380px; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: 0 12px 30px rgba(31, 74, 102, 0.15); }
+    .poem-centered .diary-img figcaption { margin-top: 8px; text-align: center; font: 300 0.8rem/1.5 'Poppins', sans-serif; opacity: 0.8; }
+    .poem-centered .related { margin-top: 32px; }
+    .poem-centered .soon { font-family: 'Poppins', sans-serif; font-size: 0.9rem; opacity: 0.8; }
+  </style>
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
 </head>
@@ -34,7 +41,7 @@
     </nav>
   </header>
 
-<section id="lifestyle" class="section">
+  <section id="lifestyle" class="section">
     <div class="back-row"><a href="index.html" class="link-btn">← Back to Home</a></div>
 
     <div class="section-header">
@@ -45,6 +52,8 @@
     <div class="journal-list" id="journal"></div>
     <noscript><p class="empty">Please turn on JavaScript to read the journal.</p></noscript>
   </section>
+
+  <article class="poem-container" id="journal-reader" hidden></article>
 
   <footer class="footer" id="site-footer">
     <a href="index.html" class="logo" aria-label="MJ Davis, home"><span class="logo-mj">MJ</span><span class="logo-name">Davis</span></a>
@@ -62,13 +71,17 @@
   <script src="journal.js"></script>
   <script>
     (function () {
-      const { el, safeUrl, Modal } = window.MJ;
+      const { el, safeUrl } = window.MJ;
       const entries = (typeof JOURNAL !== 'undefined' && Array.isArray(JOURNAL)) ? JOURNAL : [];
+      const listSection = document.getElementById('lifestyle');
       const list = document.getElementById('journal');
+      const reader = document.getElementById('journal-reader');
+
       if (!entries.length) {
         list.replaceWith(el('p', { class: 'empty', text: 'New entries are coming soon.' }));
         return;
       }
+
       const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       function fmt(d) {
         const p = String(d || '').split('-');
@@ -76,42 +89,107 @@
         if (!mon) return String(d || '');
         return (p[2] ? (+p[2]) + ' ' : '') + mon + ' ' + p[0];
       }
+
       function meta(e) {
         return el('div', { class: 'row' },
           el('span', { class: 'date', text: fmt(e.date) }),
           (e.tags || []).map(t => el('span', { class: 'tag', text: t })));
       }
-      function splitTitle(text) {
+
+      function splitNodes(text, withIndex) {
         let i = 0;
-        return el('h2', { class: 'split' }, String(text || '').split(/(\s+)/).map(part =>
+        return String(text || '').split(/(\s+)/).map(part =>
           /^\s+$/.test(part)
             ? document.createTextNode(part)
-            : el('span', { class: 'w' }, [...part].map(ch => el('span', { class: 'ch', text: ch, style: '--i:' + (i++) })))
-        ));
+            : el('span', { class: 'w' }, [...part].map(ch =>
+                el('span', withIndex
+                  ? { class: 'ch', text: ch, style: '--i:' + (i++) }
+                  : { class: 'ch', text: ch })))
+        );
       }
-      function openEntry(e) {
+
+      function attachRipple(p) {
+        const chars = Array.from(p.querySelectorAll('.ch'));
+        chars.forEach((ch, idx) => {
+          ch.addEventListener('mouseenter', () => {
+            for (let offset = -2; offset <= 2; offset++) {
+              const target = chars[idx + offset];
+              if (!target) continue;
+              target.classList.remove('bump');
+              void target.offsetWidth;
+              target.style.setProperty('--k', Math.abs(offset));
+              target.classList.add('bump');
+            }
+          });
+        });
+      }
+
+      function closeEntry() {
+        reader.hidden = true;
+        reader.textContent = '';
+        listSection.hidden = false;
+        history.replaceState(null, '', location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openEntry(e, updateHash = true) {
         const rel = e.related && safeUrl(e.related.href) ? e.related : null;
-        const body = (e.body && e.body.length)
-          ? e.body.map(t => (t && typeof t === 'object' && t.image)
-              ? el('figure', { class: 'diary-img' },
+        const backBtn = el('a', { href: 'Lifestyle.html', class: 'link-btn', text: '\u2190 Back to Lifestyle' });
+        backBtn.addEventListener('click', ev => {
+          ev.preventDefault();
+          closeEntry();
+        });
+
+        const subline = [fmt(e.date), ...(e.tags || [])].filter(Boolean).join(' \u00B7 ');
+        const header = el('div', { class: 'poem-header' },
+          el('h1', { class: 'split' }, splitNodes(e.title, true)),
+          subline ? el('div', { class: 'poem-date', text: subline }) : null);
+
+        const bodyItems = (e.body && e.body.length)
+          ? e.body.map(t => {
+              if (t && typeof t === 'object' && t.image) {
+                return el('figure', { class: 'diary-img' },
                   el('img', { src: t.image, alt: t.alt || e.title, loading: 'lazy', decoding: 'async' }),
-                  t.caption ? el('figcaption', { text: t.caption }) : null)
-              : el('p', { text: t }))
-          : el('p', { class: 'soon', text: 'The full entry is on its way.' });
-        Modal.open(el('article', { class: 'diary' }, meta(e), splitTitle(e.title), body,
-          rel ? el('p', { class: 'related' }, el('a', { class: 'link-btn', href: rel.href, text: rel.label + ' \u2192' })) : null),
-          { label: e.title, className: 'paper' });
-        history.replaceState(null, '', '#' + e.id);
+                  t.caption ? el('figcaption', { text: t.caption }) : null);
+              }
+              const p = el('p', { class: 'ripple' }, splitNodes(t, false));
+              attachRipple(p);
+              return p;
+            })
+          : [el('p', { class: 'soon', text: 'The full entry is on its way.' })];
+
+        if (rel) {
+          bodyItems.push(el('p', { class: 'related' },
+            el('a', { class: 'link-btn', href: rel.href, text: rel.label + ' \u2192' })));
+        }
+
+        reader.textContent = '';
+        reader.appendChild(backBtn);
+        reader.appendChild(header);
+        reader.appendChild(el('div', { class: 'poem-centered' }, bodyItems));
+
+        listSection.hidden = true;
+        reader.hidden = false;
+        if (updateHash) history.replaceState(null, '', '#' + e.id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+
       entries.forEach(e => {
         const btn = el('button', { type: 'button', class: 'link-btn', text: 'Read entry \u2192' });
         btn.addEventListener('click', () => openEntry(e));
         list.appendChild(el('article', { class: 'journal-item', id: 'entry-' + e.id },
           meta(e), el('h3', { text: e.title }), el('p', { text: e.excerpt || '' }), btn));
       });
-      const id = decodeURIComponent(location.hash.slice(1));
-      const hit = id && entries.find(e => e.id === id);
-      if (hit) setTimeout(() => openEntry(hit), 400);
+
+      function syncFromHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const hit = id && entries.find(e => e.id === id);
+        if (hit) openEntry(hit, false);
+        else if (!reader.hidden) closeEntry();
+      }
+
+      syncFromHash();
+      window.addEventListener('hashchange', syncFromHash);
     })();
   </script>
 
