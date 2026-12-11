@@ -4,7 +4,7 @@
 
   const TRAIL = true;        // bubbles sa likod ng cursor. Gawing false kung bumabagal
   const AUTOPLAY_MS = 4800;  // bilis ng pagpapalit ng pictures
-  const LEAVE_MS = 260;      // tagal ng fade bago lumipat ng page
+  const LEAVE_MS = 400;      // tagal ng fade bago lumipat ng page
 
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
