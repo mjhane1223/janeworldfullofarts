@@ -16,6 +16,7 @@
     .poem-centered .diary-img figcaption { margin-top: 8px; text-align: center; font: 300 0.8rem/1.5 'Poppins', sans-serif; opacity: 0.8; }
     .poem-centered .related { margin-top: 32px; }
     .poem-centered .soon { font-family: 'Poppins', sans-serif; font-size: 0.9rem; opacity: 0.8; }
+    #journal-reader { animation: pageIn 0.6s ease both; }
   </style>
   <script>document.documentElement.classList.add('js')</script>
   <script src="effects.js" defer></script>
@@ -76,6 +77,7 @@
       const listSection = document.getElementById('lifestyle');
       const list = document.getElementById('journal');
       const reader = document.getElementById('journal-reader');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (!entries.length) {
         list.replaceWith(el('p', { class: 'empty', text: 'New entries are coming soon.' }));
@@ -96,40 +98,84 @@
           (e.tags || []).map(t => el('span', { class: 'tag', text: t })));
       }
 
-      function splitNodes(text, withIndex) {
-        let i = 0;
-        return String(text || '').split(/(\s+)/).map(part =>
-          /^\s+$/.test(part)
-            ? document.createTextNode(part)
-            : el('span', { class: 'w' }, [...part].map(ch =>
-                el('span', withIndex
-                  ? { class: 'ch', text: ch, style: '--i:' + (i++) }
-                  : { class: 'ch', text: ch })))
-        );
-      }
+      const C1 = [40, 95, 128], C2 = [47, 120, 200], C3 = [111, 99, 208];
+      const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      const colorAt = t => (t < 0.5 ? mix(C1, C2, t * 2) : mix(C2, C3, (t - 0.5) * 2));
 
-      function attachRipple(p) {
-        const chars = Array.from(p.querySelectorAll('.ch'));
-        chars.forEach((ch, idx) => {
-          ch.addEventListener('mouseenter', () => {
-            for (let offset = -2; offset <= 2; offset++) {
-              const target = chars[idx + offset];
-              if (!target) continue;
-              target.classList.remove('bump');
-              void target.offsetWidth;
-              target.style.setProperty('--k', Math.abs(offset));
-              target.classList.add('bump');
+      function splitNodes(text, opts) {
+        const raw = String(text || '');
+        const total = raw.replace(/\s/g, '').length;
+        let i = 0;
+        return raw.split(/(\s+)/).map(part => {
+          if (!part) return null;
+          if (/^\s+$/.test(part)) return document.createTextNode(' ');
+          const w = el('span', { class: 'w' }, Array.from(part).map(ch => {
+            const attrs = { class: 'ch', text: ch, style: '--i:' + i };
+            const s = el('span', attrs);
+            if (opts.gradient) {
+              const t = total > 1 ? i / (total - 1) : 0;
+              s.style.color = 'rgb(' + colorAt(t).join(',') + ')';
             }
-          });
+            i++;
+            return s;
+          }));
+          if (opts.hideWords) w.setAttribute('aria-hidden', 'true');
+          return w;
         });
       }
 
+      const RIPPLE_RANGE = 3;
+      function attachRipple(p) {
+        p.classList.add('ripple');
+        if (reduce) return;
+        const chars = Array.from(p.querySelectorAll('.ch'));
+        p.addEventListener('pointerover', ev => {
+          if (ev.pointerType && ev.pointerType !== 'mouse') return;
+          const c = ev.target.closest && ev.target.closest('.ch');
+          if (!c || c.classList.contains('bump')) return;
+          const idx = +c.style.getPropertyValue('--i');
+          for (let k = -RIPPLE_RANGE; k <= RIPPLE_RANGE; k++) {
+            const n = chars[idx + k];
+            if (!n) continue;
+            n.style.setProperty('--k', Math.abs(k));
+            n.classList.remove('bump');
+            void n.offsetWidth;
+            n.classList.add('bump');
+            n.addEventListener('animationend', () => n.classList.remove('bump'), { once: true });
+          }
+        });
+      }
+
+      let readerObserver = null;
+      function setupReveal(rootEl) {
+        if (readerObserver) { readerObserver.disconnect(); readerObserver = null; }
+        const els = Array.from(rootEl.querySelectorAll('.poem-header, .poem-centered p, .diary-img'));
+        els.forEach((node, k) => {
+          node.classList.add('reveal');
+          node.style.setProperty('--d', (k % 4) * 0.09 + 's');
+        });
+        if ('IntersectionObserver' in window && !reduce) {
+          readerObserver = new IntersectionObserver(items => {
+            items.forEach(item => {
+              if (item.isIntersecting) {
+                item.target.classList.add('in');
+                readerObserver.unobserve(item.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          els.forEach(node => readerObserver.observe(node));
+        } else {
+          els.forEach(node => node.classList.add('in'));
+        }
+      }
+
       function closeEntry() {
+        if (readerObserver) { readerObserver.disconnect(); readerObserver = null; }
         reader.hidden = true;
         reader.textContent = '';
         listSection.hidden = false;
         history.replaceState(null, '', location.pathname);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
 
       function openEntry(e, updateHash = true) {
@@ -140,9 +186,12 @@
           closeEntry();
         });
 
+        const h1 = el('h1', { class: 'split' }, splitNodes(e.title, { gradient: true, hideWords: true }));
+        h1.setAttribute('aria-label', String(e.title || '').trim().replace(/\s+/g, ' '));
+
         const subline = [fmt(e.date), ...(e.tags || [])].filter(Boolean).join(' \u00B7 ');
         const header = el('div', { class: 'poem-header' },
-          el('h1', { class: 'split' }, splitNodes(e.title, true)),
+          h1,
           subline ? el('div', { class: 'poem-date', text: subline }) : null);
 
         const bodyItems = (e.body && e.body.length)
@@ -152,7 +201,7 @@
                   el('img', { src: t.image, alt: t.alt || e.title, loading: 'lazy', decoding: 'async' }),
                   t.caption ? el('figcaption', { text: t.caption }) : null);
               }
-              const p = el('p', { class: 'ripple' }, splitNodes(t, false));
+              const p = el('p', null, splitNodes(t, { gradient: false, hideWords: false }));
               attachRipple(p);
               return p;
             })
@@ -170,8 +219,9 @@
 
         listSection.hidden = true;
         reader.hidden = false;
+        setupReveal(reader);
         if (updateHash) history.replaceState(null, '', '#' + e.id);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
 
       entries.forEach(e => {
