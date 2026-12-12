@@ -352,6 +352,17 @@
     }, { passive: false });
   })();
 
+  /* Desktop/laptop: walang elastic bounce sa dulo gamit ang mouse wheel o touchpad */
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || !e.cancelable) return;
+    const t = e.target;
+    if (t.closest && t.closest('textarea, select, input, .modal-panel, .about-story, .poem-centered, .scrollbox')) return;
+    const el = document.scrollingElement || document.documentElement;
+    const atTop = el.scrollTop <= 0;
+    const atBottom = el.scrollTop + innerHeight >= el.scrollHeight - 1;
+    if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) e.preventDefault();
+  }, { passive: false });
+
 
 })();
 
