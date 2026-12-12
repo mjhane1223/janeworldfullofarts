@@ -1,0 +1,30 @@
+/* =====================================================================
+   scrollboxes.css — mga "kahon" na may sariling scroll, para hindi
+   humaba ang buong page. IDIKIT ITO SA PINAKABABA NG effects.css.
+
+   Gumagana na agad sa:  .about-story (About Me)  at  .poem-centered (mga tula).
+   Para sa iba pang section, dagdagan lang ng  class="scrollbox"  ang kahon.
+   Laptop/desktop lang (900px pataas). Sa phone, normal pa rin ang scroll
+   para hindi maipit ang daliri sa loob ng kahon.
+   ===================================================================== */
+@media (min-width: 900px) and (min-height: 560px) {
+  .scrollbox,
+  .about-story,
+  .poem-centered {
+    max-height: min(60vh, 540px);
+    overflow-x: hidden;                 /* para hindi lumabas ang gilid kapag gumagalaw ang text */
+    overflow-y: auto;
+    padding: 26px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.78);   /* ang "invisible box" na may manipis na linya */
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .scrollbox > :last-child,
+  .about-story > :last-child,
+  .poem-centered > :last-child { margin-bottom: 0; }
+}
+/* Firefox: manipis na scrollbar na kulay lavender */
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbox, .about-story, .poem-centered { scrollbar-width: thin; scrollbar-color: rgba(111, 99, 208, 0.45) transparent; }
+}
