@@ -424,3 +424,40 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outl
   .connect-form-panel { padding: 28px 22px 34px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+
+
+/* =====================================================================
+   FIXES (Dec 2026): footer stable, walang horizontal scroll, scrollboxes
+   Nasa dulo ng site.css para hindi nagbabago ang ibang design.
+   ===================================================================== */
+html, body { overscroll-behavior: none; max-width: 100%; }
+
+/* Footer: kahit ma-bounce sa iOS, kulay ng footer ang lalabas sa baba, hindi waves */
+body > .footer { box-shadow: 0 100vh 0 0 #3A6296; }
+
+/* Walang lumalagpas sa gilid sa phone */
+@media (max-width: 760px) {
+  .poem-container, .section, .connect-section { width: auto; max-width: 100%; }
+}
+
+/* Scrollboxes: sariling scroll ang binabasa. Laptop/desktop lang. */
+@media (min-width: 900px) and (min-height: 560px) {
+  html body .about-grid { align-items: start; }
+  html body .about-photo { max-height: min(58vh, 520px); }
+  html body .scrollbox, html body .about-story, html body .poem-centered {
+    max-height: min(58vh, 520px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    padding: 24px 34px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.85) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    scrollbar-width: thin; scrollbar-color: rgba(111, 99, 208, 0.45) transparent;
+  }
+  html body .poem-header { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.85); }
+  .scrollbox::-webkit-scrollbar, .about-story::-webkit-scrollbar, .poem-centered::-webkit-scrollbar { width: 6px; }
+  .scrollbox::-webkit-scrollbar-thumb, .about-story::-webkit-scrollbar-thumb, .poem-centered::-webkit-scrollbar-thumb { background: rgba(111, 99, 208, 0.45); border-radius: 6px; }
+  .scrollbox > :last-child, .about-story > :last-child, .poem-centered > :last-child { margin-bottom: 0; }
+}
