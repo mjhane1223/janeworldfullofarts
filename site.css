@@ -441,11 +441,11 @@ body > .footer { box-shadow: 0 100vh 0 0 #3A6296; }
 }
 
 /* Scrollboxes: sariling scroll ang binabasa. Laptop/desktop lang. */
-@media (min-width: 900px) and (min-height: 560px) {
+@media (min-width: 820px) {
   html body .about-grid { align-items: start; }
-  html body .about-photo { max-height: min(58vh, 520px); }
+  html body .about-photo { max-height: max(340px, min(62vh, 560px)); }
   html body .scrollbox, html body .about-story, html body .poem-centered {
-    max-height: min(58vh, 520px) !important;
+    max-height: max(340px, min(62vh, 560px)) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     overscroll-behavior: contain;
@@ -461,3 +461,10 @@ body > .footer { box-shadow: 0 100vh 0 0 #3A6296; }
   .scrollbox::-webkit-scrollbar-thumb, .about-story::-webkit-scrollbar-thumb, .poem-centered::-webkit-scrollbar-thumb { background: rgba(111, 99, 208, 0.45); border-radius: 6px; }
   .scrollbox > :last-child, .about-story > :last-child, .poem-centered > :last-child { margin-bottom: 0; }
 }
+
+/* Ang pop-up ng Lifestyle ay may sariling scroll na: huwag dagdagan ng scrollbox */
+html body .modal-panel .scrollbox, html body .modal-panel .poem-centered, html body .modal-panel .about-story {
+  max-height: none !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none;
+}
+/* Pare-parehong font sa binabasa: kapareho ng About (Poppins light) */
+.diary p { font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 0.98rem; line-height: 1.85; }
