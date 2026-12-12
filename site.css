@@ -111,6 +111,7 @@ nav a[aria-current="page"] { color: var(--sea); border-bottom: 1px solid var(--l
 .section { width: 100%; max-width: 1020px; margin: 0 auto; padding: 64px 8% 88px; }
 .section + .section { padding-top: 0; }
 .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 32px; flex-wrap: wrap; gap: 10px; }
+#about .section-header { position: sticky; top: 88px; z-index: 6; padding: 8px 0; }
 .section-header h1, .section-header h2 { font-family: 'Instrument Serif', serif; font-size: 2.75rem; font-weight: 400; color: var(--sea); line-height: 1.1; }
 .section-header span { font-size: 0.85rem; color: var(--ink); }
 .intro { max-width: 620px; margin: 0 0 28px; font-size: 0.95rem; }
@@ -215,7 +216,7 @@ button.link-btn { background: none; border: 0; border-bottom: 1px solid var(--se
 .about-lists li { margin-bottom: 6px; transition: transform 0.5s ease, color 0.4s ease; }
 @media (min-width: 900px) {
   .about-grid { grid-template-columns: minmax(260px, 340px) 1fr; gap: 56px; }
-  .about-grid .about-photo { position: sticky; top: 120px; max-width: 340px; }
+  .about-grid .about-photo { position: sticky; top: 152px; max-width: 340px; }
 }
 .featured-list { list-style: none; max-width: 860px; }
 .featured-item a { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(31, 74, 102, 0.22); text-decoration: none; color: var(--ink); transition: padding-left 0.3s ease; }
