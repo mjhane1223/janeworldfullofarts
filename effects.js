@@ -339,5 +339,19 @@
   });
   addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving'); });
 
+  /* Walang bounce/hila sa dulo ng page (lahat ng browser, lalo na iOS) */
+  (() => {
+    let startY = 0;
+    addEventListener('touchstart', e => { if (e.touches.length === 1) startY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (e.touches.length !== 1 || !e.cancelable) return;
+      if (e.target.closest && e.target.closest('textarea, select, input, .modal-panel')) return;
+      const dy = e.touches[0].clientY - startY;
+      const el = document.scrollingElement || document.documentElement;
+      if ((el.scrollTop <= 0 && dy > 0) || (el.scrollTop + innerHeight >= el.scrollHeight - 1 && dy < 0)) e.preventDefault();
+    }, { passive: false });
+  })();
+
+
 })();
 
