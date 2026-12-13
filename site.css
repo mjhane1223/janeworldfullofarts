@@ -433,8 +433,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lavender); outl
 body { overscroll-behavior: none; }
 html, body { max-width: 100%; }
 
-/* Footer: kahit ma-bounce sa iOS, kulay ng footer ang lalabas sa baba, hindi waves */
-body > .footer { box-shadow: 0 120px 0 0 #3A6296, 0 240px 0 0 #3A6296, 0 360px 0 0 #3A6296, 0 480px 0 0 #3A6296, 0 600px 0 0 #3A6296, 0 720px 0 0 #3A6296, 0 840px 0 0 #3A6296, 0 960px 0 0 #3A6296, 0 1080px 0 0 #3A6296; }
+/* Footer: kapag hinila sa dulo, ang lumalabas sa baba ay kapareho ng kulay ng footer (.footer-backing, kinukulayan ng effects.js) */
+.footer-backing { position: fixed; left: 0; right: 0; bottom: 0; height: 200px; z-index: 1; pointer-events: none; opacity: 0; }
+html.at-bottom .footer-backing { opacity: 1; }
 
 /* Walang lumalagpas sa gilid sa phone */
 @media (max-width: 760px) {
@@ -467,3 +468,9 @@ body > .footer { box-shadow: 0 120px 0 0 #3A6296, 0 240px 0 0 #3A6296, 0 360px 0
 html body .modal-panel .scrollbox, html body .modal-panel .poem-centered, html body .modal-panel .about-story {
   max-height: none !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none;
 }
+
+
+/* ---------- Smooth na paglipat ng page (back/forward, links): crossfade, walang blank/loading ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
