@@ -4,10 +4,11 @@
 
   const TRAIL = true;        // bubbles sa likod ng cursor. Gawing false kung bumabagal
   const AUTOPLAY_MS = 4800;  // bilis ng pagpapalit ng pictures
-  const LEAVE_MS = 400;      // tagal ng fade bago lumipat ng page
+  const LEAVE_MS = 300;      // tagal ng fade bago lumipat ng page
 
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('onpagereveal' in window) root.classList.add('vt');   // native crossfade ng browser ang gagamitin
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   /* Waves sa likod: nasa lahat ng page. Kung wala sa HTML, ilalagay dito. */
@@ -156,17 +157,20 @@
     lbImg.alt = lbList[lbIndex].alt;
     lbCap.textContent = lbList[lbIndex].alt;
   }
-  function lbOpen(box) {
-    const imgs = $$('img', box);
+  function lbOpenImgs(imgs, start, isProtected) {
     lbList = imgs.map(im => ({ src: im.currentSrc || im.src, alt: im.alt || '' }));
     lastFocus = document.activeElement;
-    lbFigure.classList.toggle('protected', box.classList.contains('protected-artwork'));
+    lbFigure.classList.toggle('protected', !!isProtected);
     lbPrev.hidden = lbNext.hidden = lbList.length < 2;
-    lbShow(Math.max(0, imgs.findIndex(im => im.classList.contains('on'))));
+    lbShow(start);
     lb.hidden = false;
     document.body.classList.add('lb-lock');
     requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('open')));
     lbClose.focus({ preventScroll: true });
+  }
+  function lbOpen(box) {
+    const imgs = $$('img', box);
+    lbOpenImgs(imgs, Math.max(0, imgs.findIndex(im => im.classList.contains('on'))), box.classList.contains('protected-artwork'));
   }
   function lbHide() {
     lb.classList.remove('open');
@@ -239,6 +243,45 @@
     });
   });
 
+  /* ---------- 4b. Lahat ng picture sa loob ng diary, tula at about text ay pwedeng i-click ----------
+     Awtomatiko para sa BAWAT bagong upload, pati sa mga entry na binubuksan pa lang (Lifestyle).
+     Sa HTML na page, ilagay ang picture sa loob ng .poem-centered o .about-story,
+     o dagdagan ng class="zoom" ang kahit anong <img>. */
+  const ZOOM_SEL = '.diary-img img, .poem-centered img, .about-story img, .journal-item img, img.zoom';
+  function markZoomable() {
+    $$(ZOOM_SEL).forEach(im => {
+      if (im.classList.contains('zoom-img') || im.closest('.zoomable')) return;
+      im.classList.add('zoom-img');
+      im.tabIndex = 0;
+      im.setAttribute('role', 'button');
+      im.setAttribute('aria-label', 'View larger: ' + (im.alt || 'image'));
+      im.draggable = false;
+    });
+  }
+  markZoomable();
+  if ('MutationObserver' in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; markZoomable(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  function zoomFrom(im) {
+    const group = im.closest('.poem-centered, .journal-item, .about-story') || document.body;
+    const imgs = $$('img.zoom-img', group);
+    lbOpenImgs(imgs, Math.max(0, imgs.indexOf(im)), false);
+  }
+  document.addEventListener('click', e => {
+    const im = e.target.closest && e.target.closest('img.zoom-img');
+    if (im) { e.preventDefault(); zoomFrom(im); }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img.zoom-img')) {
+      e.preventDefault(); zoomFrom(e.target);
+    }
+  });
+
   /* ---------- 5. Custom cursor: gumagana sa kahit anong browser na may mouse ----------
      Hindi na umaasa sa media query. Sisimulan lang sa unang galaw ng TOTOONG mouse,
      kaya hindi lalabas sa phone/tablet at gagana pa rin sa touch laptops. */
@@ -294,8 +337,8 @@
     })();
 
     document.addEventListener('mouseover', e => {
-      const t = e.target.closest && e.target.closest('.zoomable,a,button,input,textarea,label,[role="button"]');
-      const isView = !!(t && t.classList.contains('zoomable'));
+      const t = e.target.closest && e.target.closest('.zoomable,.zoom-img,a,button,input,textarea,label,[role="button"]');
+      const isView = !!(t && (t.classList.contains('zoomable') || t.classList.contains('zoom-img')));
       ring.classList.toggle('hover', !!t);
       ring.classList.toggle('view', isView);
       label.textContent = isView ? 'view' : '';
@@ -317,6 +360,21 @@
 
   /* ---------- 6. Smooth na paglipat ng page (pati pag-click ng logo) ---------- */
   const norm = p => p.replace(/index\.html$/i, '');
+
+  /* Prefetch: ikinakarga na ang susunod na page pag tinapatan/hinawakan ang link, kaya halos walang hintay */
+  const prefetched = new Set();
+  const prefetch = e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || u.hash || prefetched.has(u.pathname) || norm(u.pathname) === norm(location.pathname)) return;
+    if (!/\.html$|\/$/i.test(u.pathname)) return;
+    prefetched.add(u.pathname);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l);
+  };
+  document.addEventListener('pointerover', prefetch, { passive: true });
+  document.addEventListener('touchstart', prefetch, { passive: true });
+
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -333,11 +391,60 @@
       return;                               // may #anchor: smooth scroll na ng CSS
     }
     if (reduce) return;
+    if ('onpagereveal' in window) return;   // may native crossfade na ang browser: huwag nang haharangin
     e.preventDefault();
     root.classList.add('leaving');
     setTimeout(() => { location.href = url.href; }, LEAVE_MS);
   });
   addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving'); });
+
+
+  /* Footer backing: kapareho ng gradient ng footer ang lumalabas sa baba kapag hinila sa dulo + lazy images */
+  (() => {
+    const f = document.querySelector('.footer');
+    if (f) {
+      const bk = document.createElement('div');
+      bk.className = 'footer-backing';
+      bk.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bk);
+      const S = [[0, [40, 95, 128]], [0.6, [47, 111, 148]], [1, [75, 95, 168]]];   // kapareho ng gradient sa site.css
+      const col = t => {
+        t = Math.max(0, Math.min(1, t));
+        for (let i = 1; i < S.length; i++) if (t <= S[i][0]) {
+          const [t0, a] = S[i - 1], [t1, b] = S[i], k = (t - t0) / (t1 - t0);
+          return 'rgb(' + a.map((v, n) => Math.round(v + (b[n] - v) * k)).join(',') + ')';
+        }
+        return 'rgb(' + S[2][1].join(',') + ')';
+      };
+      const paint = () => {                       // kulay ng pinakababang gilid ng footer (160deg gradient)
+        const W = f.offsetWidth, H = f.offsetHeight, sn = Math.sin(160 * Math.PI / 180), cs = -Math.cos(160 * Math.PI / 180);
+        const L = Math.abs(W * sn) + Math.abs(H * cs);
+        const t = x => 0.5 + ((x - W / 2) * sn + (H / 2) * cs) / L;
+        const stops = [col(t(0)) + ' 0%'];
+        const xm = W / 2 + (0.6 - 0.5) * L / sn - (H / 2) * cs / sn;
+        if (xm > 0 && xm < W) stops.push(col(0.6) + ' ' + (xm / W * 100).toFixed(1) + '%');
+        stops.push(col(t(W)) + ' 100%');
+        bk.style.background = 'linear-gradient(90deg, ' + stops.join(', ') + ')';
+      };
+      let tick = false;
+      const edge = () => {
+        tick = false;
+        const el = document.scrollingElement || document.documentElement;
+        root.classList.toggle('at-bottom', el.scrollTop + innerHeight >= el.scrollHeight - 2);
+      };
+      const queue = () => { if (!tick) { tick = true; requestAnimationFrame(edge); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', () => { paint(); queue(); }, { passive: true });
+      addEventListener('load', () => { paint(); queue(); });
+      paint(); queue();
+    }
+    // Mas magaang pag-load: lazy ang mga picture (pati yung ginagawa ng artworks.js)
+    const lazy = img => { if (!img.hasAttribute('loading')) img.loading = 'lazy'; if (!img.hasAttribute('decoding')) img.decoding = 'async'; };
+    document.querySelectorAll('img').forEach(lazy);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeName === 'IMG') lazy(n); else if (n.querySelectorAll) n.querySelectorAll('img').forEach(lazy);
+    }))).observe(document.body, { childList: true, subtree: true });
+  })();
 
   /* Walang bounce/hila sa dulo ng page (lahat ng browser, lalo na iOS) */
   (() => {
