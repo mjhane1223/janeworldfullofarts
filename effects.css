@@ -325,3 +325,4 @@ html.vt.leaving body { opacity: 1; transition: none; }
 /* Mas magaan sa phone: hindi gumagalaw ang ambient gradient sa likod */
 @media (max-width: 760px), (hover: none) { body::before { animation: none; } }
 
+
