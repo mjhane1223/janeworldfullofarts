@@ -4,7 +4,7 @@
 
   const TRAIL = true;        // bubbles sa likod ng cursor. Gawing false kung bumabagal
   const AUTOPLAY_MS = 4800;  // bilis ng pagpapalit ng pictures
-  const LEAVE_MS = 300;      // tagal ng fade bago lumipat ng page
+  const LEAVE_MS = 200;      // tagal ng fade bago lumipat ng page
 
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -361,19 +361,32 @@
   /* ---------- 6. Smooth na paglipat ng page (pati pag-click ng logo) ---------- */
   const norm = p => p.replace(/index\.html$/i, '');
 
-  /* Prefetch: ikinakarga na ang susunod na page pag tinapatan/hinawakan ang link, kaya halos walang hintay */
-  const prefetched = new Set();
-  const prefetch = e => {
-    const a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
-    let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
-    if (u.origin !== location.origin || u.hash || prefetched.has(u.pathname) || norm(u.pathname) === norm(location.pathname)) return;
-    if (!/\.html$|\/$/i.test(u.pathname)) return;
-    prefetched.add(u.pathname);
-    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l);
-  };
-  document.addEventListener('pointerover', prefetch, { passive: true });
-  document.addEventListener('touchstart', prefetch, { passive: true });
+  /* Instant na paglipat ng page.
+     Chrome/Edge/Android: ihinahanda na ang susunod na page (prefetch ng lahat, prerender kapag tinapat ang link),
+     kaya pagpindot ay nandoon na agad. Safari/Firefox: ini-init sa cache ang page pag tinapat o hinawakan ang link. */
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const sr = document.createElement('script');
+    sr.type = 'speculationrules';
+    const same = { and: [{ href_matches: '/*' }, { not: { href_matches: '/*#*' } }, { not: { selector_matches: '[target=_blank]' } }] };
+    sr.textContent = JSON.stringify({
+      prefetch: [{ where: same, eagerness: 'eager' }],
+      prerender: [{ where: same, eagerness: 'moderate' }]
+    });
+    document.head.appendChild(sr);
+  } else {
+    const warmed = new Set();
+    const warm = e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      let u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || u.hash || warmed.has(u.pathname) || norm(u.pathname) === norm(location.pathname)) return;
+      if (!/\.html$|\/$/i.test(u.pathname)) return;
+      warmed.add(u.pathname);
+      fetch(u.href, { credentials: 'same-origin' }).catch(() => {});
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('touchstart', warm, { passive: true });
+  }
 
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
