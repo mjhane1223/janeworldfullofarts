@@ -476,7 +476,7 @@
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || !e.cancelable) return;
     const t = e.target;
-    if (t.closest && t.closest('textarea, select, input, .modal-panel, .about-story, .poem-centered, .scrollbox')) return;
+    if (t.closest && t.closest('textarea, select, input, .modal-panel, .about-story, .scrollbox')) return;
     const el = document.scrollingElement || document.documentElement;
     const atTop = el.scrollTop <= 0;
     const atBottom = el.scrollTop + innerHeight >= el.scrollHeight - 1;
