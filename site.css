@@ -442,11 +442,12 @@ html.at-bottom .footer-backing { opacity: 1; }
   .poem-container, .section, .connect-section { width: auto; max-width: 100%; }
 }
 
-/* Scrollboxes: sariling scroll ang binabasa. Laptop/desktop lang. */
+/* Scrollbox: SA ABOUT ME LANG (laptop/desktop). Ang mga tula at Lifestyle ay walang scroll box, buong haba ng page.
+   Para sa ibang section na gustong may scroll box, dagdagan ng class="scrollbox". */
 @media (min-width: 820px) {
   html body .about-grid { align-items: start; }
   html body .about-photo { max-height: max(340px, min(62vh, 560px)); }
-  html body .scrollbox, html body .about-story, html body .poem-centered {
+  html body .scrollbox, html body .about-story {
     max-height: max(340px, min(62vh, 560px)) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -458,14 +459,13 @@ html.at-bottom .footer-backing { opacity: 1; }
     background: rgba(255, 255, 255, 0.10);
     scrollbar-width: thin; scrollbar-color: rgba(111, 99, 208, 0.45) transparent;
   }
-  html body .poem-header { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.85); }
-  .scrollbox::-webkit-scrollbar, .about-story::-webkit-scrollbar, .poem-centered::-webkit-scrollbar { width: 6px; }
-  .scrollbox::-webkit-scrollbar-thumb, .about-story::-webkit-scrollbar-thumb, .poem-centered::-webkit-scrollbar-thumb { background: rgba(111, 99, 208, 0.45); border-radius: 6px; }
-  .scrollbox > :last-child, .about-story > :last-child, .poem-centered > :last-child { margin-bottom: 0; }
+  .scrollbox::-webkit-scrollbar, .about-story::-webkit-scrollbar { width: 6px; }
+  .scrollbox::-webkit-scrollbar-thumb, .about-story::-webkit-scrollbar-thumb { background: rgba(111, 99, 208, 0.45); border-radius: 6px; }
+  .scrollbox > :last-child, .about-story > :last-child { margin-bottom: 0; }
 }
 
-/* Ang pop-up ng Lifestyle ay may sariling scroll na: huwag dagdagan ng scrollbox */
-html body .modal-panel .scrollbox, html body .modal-panel .poem-centered, html body .modal-panel .about-story {
+/* Ang pop-up (Artwork/Shop) ay may sariling scroll na: huwag dagdagan ng scrollbox */
+html body .modal-panel .scrollbox, html body .modal-panel .about-story {
   max-height: none !important; overflow: visible !important; padding: 0 !important; border: 0 !important; background: none;
 }
 
