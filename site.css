@@ -164,7 +164,10 @@ button.link-btn { background: none; border: 0; border-bottom: 1px solid var(--se
 .hero h1 em { font-style: italic; }
 
 /* ---------- Grid: 3 boxes bawat row (parang sa Poetry) ---------- */
-.grid, .poetry-grid, .journal-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+/* Mga card (Artworks, Shop, Poetry, Lifestyle): laging 4 sa isang row; ang susunod ay bagong row. Phone: 2, tapos 1. */
+.grid, .poetry-grid, .journal-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.grid > *, .poetry-grid > *, .journal-list > * { min-width: 0; overflow-wrap: break-word; }
+@media (min-width: 1100px) { .grid, .poetry-grid, .journal-list { width: min(1180px, 96vw); margin-left: calc(50% - min(590px, 48vw)); } }
 @media (max-width: 900px) { .grid, .poetry-grid, .journal-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grid, .poetry-grid, .journal-list { grid-template-columns: minmax(0, 1fr); } }
 
